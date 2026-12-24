@@ -5,27 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kurdomex Studio — Play • Dream • Create</title>
   <meta name="description" content="Kurdomex Studio resmi web sitesi. Mastermind Champions, Azheryn Online MMORPG ve yakında çıkacak Zombi Hayatta Kalma oyunumuzu keşfedin." />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#070a13" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --bg-alt: #0c1222;
-      --card: rgba(17, 25, 45, 0.78);
-      --card-border: rgba(255, 255, 255, 0.09);
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
-      --primary: #e63946;
-      --primary-glow: rgba(230, 57, 70, 0.45);
-      --gold: #f5b942;
-      --gold-glow: rgba(245, 185, 66, 0.35);
+      --bg: #070a13;
+      --bg-alt: #0b1020;
+      --panel: rgba(16, 24, 46, 0.86);
+      --panel-solid: #111930;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(245, 185, 66, 0.45);
+      --text: #f5f7ff;
+      --muted: #9aa8cc;
+      --primary: #ff3b4e;
+      --primary-dark: #a81726;
+      --primary-glow: rgba(255, 59, 78, 0.48);
+      --gold: #ffbe3b;
+      --gold-dark: #b37600;
+      --gold-glow: rgba(255, 190, 59, 0.42);
       --cyan: #38bdf8;
-      --green: #22c55e;
-      --radius: 20px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --cyan-glow: rgba(56, 189, 248, 0.35);
+      --green: #22e58b;
+      --green-glow: rgba(34, 229, 139, 0.32);
+      --purple: #a855f7;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --cut-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      --cut-md: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      --cut-lg: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
     }
 
     * {
@@ -40,11 +49,23 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 59, 78, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 32%, rgba(56, 189, 248, 0.08), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
 
     h1, h2, h3, .brand-font {
       font-family: 'Orbitron', sans-serif;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
+    }
+
+    .hud-font {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     a {
@@ -62,13 +83,50 @@
       margin: 0 auto;
     }
 
-    /* Ambient Background Canvas */
+    /* Ambient Particles */
     #particles-canvas {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.55;
+      opacity: 0.65;
+    }
+
+    /* Game HUD Frame Utility */
+    .hud-panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(20, 31, 59, 0.9), rgba(10, 15, 30, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .hud-panel::before,
+    .hud-panel::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      z-index: 2;
+      transition: all 0.28s ease;
+    }
+
+    .hud-panel::before {
+      top: 8px;
+      left: 8px;
+      border-top: 2.5px solid var(--gold);
+      border-left: 2.5px solid var(--gold);
+      border-top-left-radius: 6px;
+    }
+
+    .hud-panel::after {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 2.5px solid var(--primary);
+      border-right: 2.5px solid var(--primary);
+      border-bottom-right-radius: 6px;
     }
 
     /* Navbar */
@@ -78,18 +136,18 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(7, 11, 20, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
-      transition: background 0.3s ease;
+      background: rgba(7, 10, 19, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 190, 59, 0.18);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      height: 76px;
       gap: 16px;
     }
 
@@ -99,13 +157,19 @@
       gap: 12px;
     }
 
+    .brand-logo-wrap {
+      position: relative;
+      padding: 2px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      box-shadow: 0 0 18px var(--primary-glow);
+    }
+
     .brand img {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
+      border-radius: 12px;
       object-fit: cover;
-      border: 2px solid var(--primary);
-      box-shadow: 0 0 18px var(--primary-glow);
     }
 
     .brand-text {
@@ -116,38 +180,58 @@
 
     .brand-name {
       font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1.05rem;
-      background: linear-gradient(90deg, #ffffff, #ffd2d6);
+      background: linear-gradient(90deg, #ffffff, #ffe39e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.72rem;
       color: var(--gold);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 22px;
       list-style: none;
     }
 
     .nav-links a {
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      transition: color 0.2s ease;
+      padding: 6px 2px;
       position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 0.25s ease;
     }
 
     .nav-links a:hover {
       color: #fff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .nav-actions {
@@ -156,122 +240,267 @@
       gap: 10px;
     }
 
-    .lang-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
+    /* Game-Style Tactile Buttons */
     .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 12px 22px;
-      border-radius: 12px;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border-radius: 12px;
+      clip-path: var(--cut-sm);
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.2s ease;
       white-space: nowrap;
+      user-select: none;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    /* Glossy Shine Sweep */
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn:hover::before {
+      left: 140%;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #e63946, #ff5d6c);
+      background: linear-gradient(180deg, #ff5868 0%, #e6293c 100%);
       color: #fff;
-      box-shadow: 0 8px 25px var(--primary-glow);
+      box-shadow: 0 5px 0 var(--primary-dark), 0 10px 26px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(230, 57, 70, 0.6);
+      filter: brightness(1.07);
+      box-shadow: 0 7px 0 var(--primary-dark), 0 14px 32px rgba(255, 59, 78, 0.6);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-dark), 0 4px 14px var(--primary-glow);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f5b942, #ff9900);
-      color: #0b0f19;
-      box-shadow: 0 8px 25px var(--gold-glow);
+      background: linear-gradient(180deg, #ffd464 0%, #f59e0b 100%);
+      color: #120d02;
+      box-shadow: 0 5px 0 var(--gold-dark), 0 10px 26px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(245, 185, 66, 0.55);
+      filter: brightness(1.06);
+      box-shadow: 0 7px 0 var(--gold-dark), 0 14px 30px rgba(255, 190, 59, 0.58);
+    }
+
+    .btn-gold:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--gold-dark), 0 4px 12px var(--gold-glow);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(35, 50, 88, 0.85), rgba(18, 27, 50, 0.92));
+      color: #eef3ff;
+      box-shadow: 0 4px 0 #090e1c, inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-2px);
+      box-shadow: 0 6px 0 #090e1c, inset 0 0 0 1.5px var(--gold), 0 8px 20px rgba(255, 190, 59, 0.18);
+      color: var(--gold);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #090e1c, inset 0 0 0 1.5px var(--gold);
+    }
+
+    /* Language Dropdown (i18n) */
+    .lang-dropdown {
+      position: relative;
+    }
+
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(30, 44, 78, 0.9), rgba(16, 24, 46, 0.95));
+      border: 1.5px solid rgba(255, 190, 59, 0.35);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #090e1c;
+      transition: all 0.18s ease;
+    }
+
+    .lang-trigger:hover,
+    .lang-dropdown.open .lang-trigger {
+      border-color: var(--gold);
+      box-shadow: 0 3px 0 #090e1c, 0 0 16px rgba(255, 190, 59, 0.28);
+    }
+
+    .lang-trigger .flag {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .lang-trigger .chevron {
+      font-size: 0.68rem;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+    }
+
+    .lang-dropdown.open .lang-trigger .chevron {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 200px;
+      background: rgba(12, 18, 36, 0.98);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 190, 59, 0.35);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 1200;
+      animation: fadeDrop 0.18s ease;
+    }
+
+    .lang-dropdown.open .lang-menu {
+      display: flex;
+    }
+
+    @keyframes fadeDrop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .lang-option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-option .flag {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .lang-option.active {
+      background: linear-gradient(90deg, rgba(255, 190, 59, 0.2), rgba(255, 59, 78, 0.14));
+      border-color: rgba(255, 190, 59, 0.45);
+      color: var(--gold);
+    }
+
+    .lang-option .check {
+      opacity: 0;
+      color: var(--gold);
+    }
+
+    .lang-option.active .check {
+      opacity: 1;
     }
 
     .hamburger {
       display: none;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(30, 44, 78, 0.9), rgba(16, 24, 46, 0.95));
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
       color: #fff;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-size: 1.2rem;
     }
 
     .mobile-menu {
       display: none;
       position: fixed;
-      top: 74px;
+      top: 76px;
       left: 0;
       right: 0;
-      background: rgba(9, 14, 26, 0.98);
+      background: rgba(9, 14, 28, 0.98);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 2px solid rgba(255, 190, 59, 0.35);
       padding: 20px;
       z-index: 999;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .mobile-menu.open {
       display: flex;
     }
 
-    .mobile-menu a {
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 600;
+    .mobile-menu a.mobile-link {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     /* Hero Section */
     .hero {
       position: relative;
       z-index: 1;
-      min-height: 92vh;
-      padding: 130px 0 80px;
+      min-height: 94vh;
+      padding: 132px 0 84px;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -281,8 +510,9 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(7, 11, 20, 0.52) 0%, rgba(7, 11, 20, 0.72) 55%, var(--bg) 100%),
-        radial-gradient(circle at 20% 30%, rgba(230, 57, 70, 0.22), transparent 55%),
+        linear-gradient(180deg, rgba(7, 10, 19, 0.45) 0%, rgba(7, 10, 19, 0.76) 58%, var(--bg) 100%),
+        radial-gradient(circle at 18% 25%, rgba(255, 59, 78, 0.25), transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(255, 190, 59, 0.16), transparent 48%),
         url('banner.jpg') center/cover no-repeat;
       z-index: -1;
       transform: scale(1.03);
@@ -290,7 +520,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.22fr 0.78fr;
       gap: 44px;
       align-items: center;
     }
@@ -298,49 +528,53 @@
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(230, 57, 70, 0.16);
-      border: 1px solid rgba(230, 57, 70, 0.45);
-      color: #ff9ba3;
-      font-size: 0.82rem;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(255, 59, 78, 0.18);
+      border: 1.5px solid rgba(255, 59, 78, 0.55);
+      clip-path: var(--cut-sm);
+      color: #ffb3ba;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 18px;
+      box-shadow: 0 0 22px rgba(255, 59, 78, 0.24);
     }
 
     .hero-badge .dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 10px var(--primary);
-      animation: pulse 1.8s infinite;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.3); }
+      50% { opacity: 0.4; transform: scale(1.35); }
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.8vw, 3.8rem);
-      line-height: 1.12;
+      font-size: clamp(2.15rem, 4.9vw, 3.85rem);
+      line-height: 1.1;
       margin-bottom: 18px;
       font-weight: 900;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
 
     .hero h1 .accent {
-      background: linear-gradient(90deg, #ff5d6c, #f5b942);
+      background: linear-gradient(90deg, #ff5868 0%, #ffbe3b 55%, #ffe699 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 190, 59, 0.28));
     }
 
     .hero p {
       font-size: 1.08rem;
-      color: #d6def5;
+      color: #dce4fb;
       max-width: 590px;
       margin-bottom: 28px;
     }
@@ -353,62 +587,83 @@
     }
 
     .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .stat-item {
+      background: rgba(14, 21, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      backdrop-filter: blur(10px);
     }
 
     .stat-item strong {
       display: block;
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       color: var(--gold);
     }
 
     .stat-item span {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
+    /* Hero Studio Showcase Card */
     .hero-card {
-      background: rgba(12, 18, 34, 0.82);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 26px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      padding: 28px 24px;
       text-align: center;
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 190, 59, 0.35);
+    }
+
+    .studio-rank {
+      display: inline-block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 190, 59, 0.16);
+      border: 1px solid rgba(255, 190, 59, 0.45);
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .avatar-frame {
       position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 18px;
+      padding: 5px;
       border-radius: 26px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(230, 57, 70, 0.7), rgba(245, 185, 66, 0.5), transparent 60%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      background: linear-gradient(135deg, var(--gold), var(--primary), var(--cyan));
+      box-shadow: 0 0 32px rgba(255, 59, 78, 0.38);
+      animation: floatCard 4.5s ease-in-out infinite;
     }
 
-    .hero-card img.studio-avatar {
-      width: 170px;
-      height: 170px;
-      border-radius: 24px;
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
       object-fit: cover;
-      margin: 0 auto 16px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
     }
 
     .hero-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       margin-bottom: 6px;
     }
 
@@ -426,40 +681,49 @@
     }
 
     .pill {
-      font-size: 0.75rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 5px 11px;
-      border-radius: 999px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #dbe4ff;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #e4ecff;
+      letter-spacing: 0.03em;
     }
 
     /* Sections */
     section {
       position: relative;
       z-index: 1;
-      padding: 84px 0;
+      padding: 88px 0;
     }
 
     .section-header {
       text-align: center;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto 48px;
     }
 
     .section-tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--gold);
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      margin-bottom: 10px;
+      letter-spacing: 0.18em;
+      padding: 5px 14px;
+      background: rgba(255, 190, 59, 0.1);
+      border: 1px solid rgba(255, 190, 59, 0.3);
+      clip-path: var(--cut-sm);
+      margin-bottom: 12px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      font-size: clamp(1.7rem, 3.3vw, 2.55rem);
       margin-bottom: 12px;
     }
 
@@ -468,59 +732,84 @@
       font-size: 0.98rem;
     }
 
-    /* Filter Tabs */
+    /* Filter Tabs (Arcade Style) */
     .filter-bar {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 34px;
+      gap: 12px;
+      margin-bottom: 38px;
     }
 
     .filter-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border);
-      color: var(--muted);
+      padding: 10px 20px;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(18, 28, 54, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      clip-path: var(--cut-sm);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .filter-btn.active,
     .filter-btn:hover {
-      background: var(--primary);
-      border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 6px 20px var(--primary-glow);
+      border-color: var(--gold);
+      transform: translateY(-2px);
     }
 
-    /* Games Grid */
+    .filter-btn.active {
+      background: linear-gradient(180deg, #ff5868, #e6293c);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 22px var(--primary-glow);
+    }
+
+    /* Games Grid (Rarity Cards) */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      gap: 28px;
     }
 
     .game-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-shadow: var(--shadow);
-      transition: transform 0.28s ease, border-color 0.28s ease;
-      position: relative;
-      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .game-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(245, 185, 66, 0.45);
+      transform: translateY(-8px) scale(1.01);
+    }
+
+    .game-card.rarity-live {
+      border-color: rgba(34, 229, 139, 0.32);
+    }
+    .game-card.rarity-live:hover {
+      border-color: var(--green);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6), 0 0 28px var(--green-glow);
+    }
+
+    .game-card.rarity-mythic {
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+    .game-card.rarity-mythic:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6), 0 0 28px var(--cyan-glow);
+    }
+
+    .game-card.rarity-survival {
+      border-color: rgba(255, 190, 59, 0.34);
+    }
+    .game-card.rarity-survival:hover {
+      border-color: var(--gold);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6), 0 0 28px var(--gold-glow);
     }
 
     .game-card.hidden {
@@ -533,61 +822,73 @@
       gap: 16px;
     }
 
-    .game-icon {
-      width: 92px;
-      height: 92px;
+    .game-icon-wrap {
+      padding: 3px;
       border-radius: 22px;
-      object-fit: cover;
+      background: linear-gradient(135deg, var(--gold), var(--primary));
       flex-shrink: 0;
-      border: 2px solid rgba(245, 185, 66, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: transform 0.28s ease;
+    }
+
+    .game-card:hover .game-icon-wrap {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .game-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 19px;
+      object-fit: cover;
       background: #0d1528;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.74rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       margin-bottom: 6px;
     }
 
     .status-live {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(34, 229, 139, 0.16);
+      color: #4effac;
+      border: 1px solid rgba(34, 229, 139, 0.45);
     }
 
     .status-soon {
-      background: rgba(245, 185, 66, 0.16);
+      background: rgba(255, 190, 59, 0.16);
       color: var(--gold);
-      border: 1px solid rgba(245, 185, 66, 0.4);
+      border: 1px solid rgba(255, 190, 59, 0.45);
     }
 
     .status-dev {
       background: rgba(56, 189, 248, 0.16);
       color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     .game-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 1.25;
     }
 
     .game-genre {
       font-size: 0.84rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .game-desc {
-      color: #c9d4f0;
-      font-size: 0.93rem;
+      color: #cfd9f4;
+      font-size: 0.92rem;
       flex-grow: 1;
     }
 
@@ -600,20 +901,20 @@
     .game-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 12px;
+      margin-top: 8px;
     }
 
     .game-actions .btn {
-      padding: 10px 12px;
+      padding: 11px 12px;
       font-size: 0.84rem;
     }
 
-    /* Roadmap Section */
+    /* Roadmap Section (Quest / XP Bars) */
     .roadmap-wrap {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--card-border);
-      border-bottom: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(11, 16, 32, 0.92), rgba(7, 10, 19, 0.96));
+      border-top: 1px solid rgba(255, 190, 59, 0.18);
+      border-bottom: 1px solid rgba(255, 190, 59, 0.18);
     }
 
     .roadmap-grid {
@@ -623,18 +924,18 @@
     }
 
     .road-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
       padding: 22px;
-      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .road-phase {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.78rem;
       color: var(--gold);
       font-weight: 700;
+      letter-spacing: 0.1em;
       margin-bottom: 8px;
     }
 
@@ -646,28 +947,47 @@
     .road-card p {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .progress-bar {
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      height: 11px;
+      border-radius: 6px;
+      background: rgba(5, 8, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       overflow: hidden;
+      padding: 2px;
     }
 
     .progress-fill {
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--gold), #ffe58f);
+      box-shadow: 0 0 12px var(--gold-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: xpShine 2.4s infinite;
+    }
+
+    @keyframes xpShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     .progress-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 6px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      color: #dbe4ff;
+      margin-top: 8px;
       font-weight: 700;
     }
 
@@ -680,16 +1000,15 @@
     }
 
     .about-banner {
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
+      padding: 6px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 190, 59, 0.55), rgba(255, 59, 78, 0.45), rgba(56, 189, 248, 0.4));
       box-shadow: var(--shadow);
-      position: relative;
     }
 
     .about-banner img {
       width: 100%;
-      height: 100%;
+      border-radius: 17px;
       object-fit: cover;
     }
 
@@ -697,20 +1016,29 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .pillar {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(20, 31, 59, 0.82), rgba(10, 15, 30, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--primary);
+      border-radius: 14px;
       padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar:hover {
+      transform: translateY(-3px);
+      border-left-color: var(--gold);
     }
 
     .pillar h4 {
-      font-size: 0.96rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
       margin-bottom: 6px;
       color: #fff;
+      letter-spacing: 0.04em;
     }
 
     .pillar p {
@@ -720,7 +1048,7 @@
 
     /* FAQ Accordion */
     .faq-list {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -728,10 +1056,15 @@
     }
 
     .faq-item {
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: linear-gradient(160deg, rgba(18, 28, 54, 0.85), rgba(10, 15, 30, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 16px;
       overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: rgba(255, 190, 59, 0.48);
     }
 
     .faq-q {
@@ -750,13 +1083,24 @@
     }
 
     .faq-q span.icon {
-      font-size: 1.3rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 190, 59, 0.14);
+      border: 1px solid rgba(255, 190, 59, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
       color: var(--gold);
-      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
     }
 
     .faq-item.open .faq-q span.icon {
       transform: rotate(45deg);
+      background: var(--gold);
+      color: #120d02;
     }
 
     .faq-a {
@@ -781,11 +1125,7 @@
     }
 
     .contact-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
       padding: 28px;
-      box-shadow: var(--shadow);
     }
 
     .email-box {
@@ -793,8 +1133,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 8, 18, 0.72);
+      border: 1.5px solid rgba(255, 190, 59, 0.32);
       border-radius: 14px;
       padding: 14px 16px;
       margin: 18px 0;
@@ -802,7 +1142,8 @@
     }
 
     .email-box code {
-      font-size: 0.96rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
       color: var(--gold);
       font-weight: 700;
       word-break: break-all;
@@ -814,8 +1155,11 @@
 
     .form-group label {
       display: block;
-      font-size: 0.85rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -826,27 +1170,28 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: rgba(7, 11, 20, 0.8);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 10, 20, 0.88);
       color: var(--text);
       font-family: inherit;
       font-size: 0.94rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(255, 190, 59, 0.2);
     }
 
     /* Footer */
     footer {
       position: relative;
       z-index: 1;
-      background: #050811;
-      border-top: 1px solid var(--card-border);
+      background: #040710;
+      border-top: 1.5px solid rgba(255, 190, 59, 0.2);
       padding: 46px 0 28px;
     }
 
@@ -857,14 +1202,16 @@
       align-items: center;
       gap: 24px;
       padding-bottom: 24px;
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.9rem;
+      font-weight: 700;
       color: var(--muted);
     }
 
@@ -882,12 +1229,12 @@
       color: var(--muted);
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.82);
-      backdrop-filter: blur(10px);
+      background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(12px);
       z-index: 2000;
       display: none;
       align-items: center;
@@ -903,32 +1250,34 @@
       width: min(560px, 100%);
       max-height: 88vh;
       overflow-y: auto;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
-      position: relative;
-      animation: popIn 0.22s ease;
+      padding: 30px;
+      border: 1.5px solid rgba(255, 190, 59, 0.45);
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-close {
       position: absolute;
       top: 18px;
       right: 18px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: rgba(255, 255, 255, 0.06);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 59, 78, 0.16);
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--primary);
+      border-color: var(--primary);
     }
 
     .modal-header {
@@ -939,11 +1288,12 @@
     }
 
     .modal-header img {
-      width: 74px;
-      height: 74px;
+      width: 78px;
+      height: 78px;
       border-radius: 18px;
       object-fit: cover;
       border: 2px solid var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
     }
 
     .modal-features {
@@ -955,12 +1305,13 @@
     }
 
     .modal-features li {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--gold);
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 0.92rem;
-      color: #dbe4ff;
+      color: #e4ecff;
     }
 
     /* Toast */
@@ -969,16 +1320,18 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(120px);
-      background: #14213d;
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #162344, #0d152b);
+      border: 1.5px solid var(--gold);
       color: #fff;
-      padding: 12px 22px;
-      border-radius: 999px;
+      padding: 12px 24px;
+      clip-path: var(--cut-sm);
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       z-index: 3000;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      transition: transform 0.3s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -990,24 +1343,29 @@
       position: fixed;
       right: 20px;
       bottom: 24px;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--primary);
+      width: 48px;
+      height: 48px;
+      clip-path: var(--cut-sm);
+      background: linear-gradient(180deg, #ff5868, #e6293c);
       color: #fff;
       border: none;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 8px 22px var(--primary-glow);
+      box-shadow: 0 5px 0 var(--primary-dark), 0 10px 24px var(--primary-glow);
       z-index: 900;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s ease, transform 0.2s ease;
     }
 
     #scrollTopBtn.visible {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    #scrollTopBtn:hover {
+      transform: translateY(-3px);
     }
 
     /* Responsive */
@@ -1017,9 +1375,7 @@
       .contact-grid {
         grid-template-columns: 1fr;
       }
-      .games-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .games-grid,
       .roadmap-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1035,7 +1391,8 @@
       }
       .games-grid,
       .roadmap-grid,
-      .pillars {
+      .pillars,
+      .hero-stats {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -1051,7 +1408,9 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="logo.jpg" alt="Kurdomex Studio Logo" />
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="Kurdomex Studio Logo" />
+        </div>
         <div class="brand-text">
           <span class="brand-name">KURDOMEX STUDIO</span>
           <span class="brand-sub">Play • Dream • Create</span>
@@ -1070,8 +1429,46 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="langToggle" aria-label="Dil Değiştir">EN</button>
-        <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-primary nav-cta-desktop" data-i18n="nav_play">Google Play</a>
+        <!-- i18n Language Dropdown with Flags -->
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="flag" id="currentFlag">🇹🇷</span>
+            <span id="currentLangCode">TR</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox">
+            <button class="lang-option active" data-lang="tr" role="option">
+              <span class="lang-option-left"><span class="flag">🇹🇷</span><span>Türkçe</span></span>
+              <span class="check">✓</span>
+            </button>
+            <button class="lang-option" data-lang="en" role="option">
+              <span class="lang-option-left"><span class="flag">🇬🇧</span><span>English</span></span>
+              <span class="check">✓</span>
+            </button>
+            <button class="lang-option" data-lang="es" role="option">
+              <span class="lang-option-left"><span class="flag">🇪🇸</span><span>Español</span></span>
+              <span class="check">✓</span>
+            </button>
+            <button class="lang-option" data-lang="de" role="option">
+              <span class="lang-option-left"><span class="flag">🇩🇪</span><span>Deutsch</span></span>
+              <span class="check">✓</span>
+            </button>
+            <button class="lang-option" data-lang="fr" role="option">
+              <span class="lang-option-left"><span class="flag">🇫🇷</span><span>Français</span></span>
+              <span class="check">✓</span>
+            </button>
+            <button class="lang-option" data-lang="pt" role="option">
+              <span class="lang-option-left"><span class="flag">🇧🇷</span><span>Português</span></span>
+              <span class="check">✓</span>
+            </button>
+            <button class="lang-option" data-lang="ru" role="option">
+              <span class="lang-option-left"><span class="flag">🇷🇺</span><span>Русский</span></span>
+              <span class="check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-primary nav-cta-desktop" data-i18n="nav_play">▶ Google Play</a>
         <button class="hamburger" id="menuBtn" aria-label="Menü">☰</button>
       </div>
     </div>
@@ -1084,8 +1481,8 @@
     <a href="#about" class="mobile-link" data-i18n="nav_about">Stüdyo</a>
     <a href="#faq" class="mobile-link" data-i18n="nav_faq">SSS</a>
     <a href="#contact" class="mobile-link" data-i18n="nav_contact">İletişim</a>
-    <a href="https://sites.google.com/view/mastermindchampions/program" target="_blank" rel="noopener" data-i18n="nav_privacy">Gizlilik Politikası</a>
-    <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero_download">Mastermind Champions'ı İndir</a>
+    <a href="https://sites.google.com/view/mastermindchampions/program" target="_blank" rel="noopener" class="mobile-link" data-i18n="nav_privacy">Gizlilik Politikası</a>
+    <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="hero_download">Mastermind Champions'ı İndir</a>
   </nav>
 
   <!-- Hero -->
@@ -1105,8 +1502,8 @@
           Kurdomex Studio olarak futbol menajerliğinden epik 3D MMORPG evrenlerine ve nefes kesen hayatta kalma maceralarına kadar yüksek tempolu, unutulmaz Android oyunları geliştiriyoruz.
         </p>
         <div class="hero-buttons">
-          <a href="#games" class="btn btn-primary" data-i18n="hero_explore">Oyunları Keşfet</a>
-          <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="hero_download">Mastermind Champions'ı İndir</a>
+          <a href="#games" class="btn btn-primary" data-i18n="hero_explore">🎮 Oyunları Keşfet</a>
+          <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="hero_download">🏆 Mastermind Champions'ı İndir</a>
           <a href="#contact" class="btn btn-ghost" data-i18n="hero_contact">Bize Ulaşın</a>
         </div>
         <div class="hero-stats">
@@ -1115,7 +1512,7 @@
             <span data-i18n="stat_projects">Aktif Oyun Projesi</span>
           </div>
           <div class="stat-item">
-            <strong>Android</strong>
+            <strong>ANDROID</strong>
             <span data-i18n="stat_platform">Google Play Odaklı</span>
           </div>
           <div class="stat-item">
@@ -1125,14 +1522,17 @@
         </div>
       </div>
 
-      <div class="hero-card">
-        <img src="logo.jpg" alt="Kurdomex Studio Profil" class="studio-avatar" />
+      <div class="hud-panel hero-card">
+        <span class="studio-rank">★ OFFICIAL GAME STUDIO ★</span>
+        <div class="avatar-frame">
+          <img src="logo.jpg" alt="Kurdomex Studio Profil" />
+        </div>
         <h3>Kurdomex Studio</h3>
         <p data-i18n="hero_card_desc">Play • Dream • Create — Tutkuyla kodlanan mobil deneyimler.</p>
         <div class="mini-pills">
-          <span class="pill">⚽ Menajerlik</span>
+          <span class="pill" data-i18n="pill_mgr">⚽ Menajerlik</span>
           <span class="pill">⚔️ 3D MMORPG</span>
-          <span class="pill">🧟 Hayatta Kalma</span>
+          <span class="pill" data-i18n="pill_surv">🧟 Hayatta Kalma</span>
         </div>
       </div>
     </div>
@@ -1142,7 +1542,7 @@
   <section id="games">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="games_tag">OYUN VİTRİNİ</span>
+        <span class="section-tag" data-i18n="games_tag">⚔️ OYUN VİTRİNİ</span>
         <h2 data-i18n="games_title">Oyunlarımız</h2>
         <p data-i18n="games_subtitle">Şu an Google Play'de yayında olan oyunumuzu hemen indirin veya yakında çıkacak yeni projelerimiz için ön kayıt olun.</p>
       </div>
@@ -1155,9 +1555,11 @@
 
       <div class="games-grid">
         <!-- Game 1: Mastermind Champions -->
-        <article class="game-card" data-category="live">
+        <article class="hud-panel game-card rarity-live" data-category="live">
           <div class="game-top">
-            <img src="mc-icon.png" alt="Mastermind Champions Icon" class="game-icon" />
+            <div class="game-icon-wrap">
+              <img src="mc-icon.png" alt="Mastermind Champions Icon" class="game-icon" />
+            </div>
             <div>
               <span class="status-badge status-live">● <span data-i18n="badge_live">Google Play'de Yayında</span></span>
               <h3 class="game-title">Mastermind Champions</h3>
@@ -1169,8 +1571,8 @@
           </p>
           <div class="game-tags">
             <span class="pill">Android</span>
-            <span class="pill">Taktik & Lig</span>
-            <span class="pill">Sezon Teklifleri</span>
+            <span class="pill" data-i18n="tag_tactics">Taktik & Lig</span>
+            <span class="pill" data-i18n="tag_offers">Sezon Teklifleri</span>
           </div>
           <div class="game-actions">
             <a href="https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="btn_download">İndir</a>
@@ -1179,9 +1581,11 @@
         </article>
 
         <!-- Game 2: Azheryn Online -->
-        <article class="game-card" data-category="upcoming">
+        <article class="hud-panel game-card rarity-mythic" data-category="upcoming">
           <div class="game-top">
-            <img src="azheryn.png" alt="Azheryn Online MMORPG Icon" class="game-icon" />
+            <div class="game-icon-wrap">
+              <img src="azheryn.png" alt="Azheryn Online MMORPG Icon" class="game-icon" />
+            </div>
             <div>
               <span class="status-badge status-dev">✦ <span data-i18n="badge_dev">Geliştiriliyor</span></span>
               <h3 class="game-title">Azheryn Online</h3>
@@ -1193,7 +1597,7 @@
           </p>
           <div class="game-tags">
             <span class="pill">3D MMORPG</span>
-            <span class="pill">6 Sınıf • 30 Skill</span>
+            <span class="pill" data-i18n="tag_classes">6 Sınıf • 30 Skill</span>
             <span class="pill">PvP & Boss</span>
           </div>
           <div class="game-actions">
@@ -1203,9 +1607,11 @@
         </article>
 
         <!-- Game 3: Zombie Survival -->
-        <article class="game-card" data-category="upcoming">
+        <article class="hud-panel game-card rarity-survival" data-category="upcoming">
           <div class="game-top">
-            <img src="zombie.png" alt="Zombi Hayatta Kalma Oyunu Icon" class="game-icon" />
+            <div class="game-icon-wrap">
+              <img src="zombie.png" alt="Zombi Hayatta Kalma Oyunu Icon" class="game-icon" />
+            </div>
             <div>
               <span class="status-badge status-soon">⏳ <span data-i18n="badge_soon">Yakında</span></span>
               <h3 class="game-title" data-i18n="zom_title">Zombi Hayatta Kalma</h3>
@@ -1216,9 +1622,9 @@
             Salgın sonrası terk edilmiş şehirlerde hayatta kal! Kaynak topla, silahlarını geliştir, karanlık çöktüğünde zombi sürülerine karşı üssünü savun.
           </p>
           <div class="game-tags">
-            <span class="pill">Hayatta Kalma</span>
-            <span class="pill">Zombi Aksiyon</span>
-            <span class="pill">Üs Savunması</span>
+            <span class="pill" data-i18n="tag_surv">Hayatta Kalma</span>
+            <span class="pill" data-i18n="tag_zomb">Zombi Aksiyon</span>
+            <span class="pill" data-i18n="tag_base">Üs Savunması</span>
           </div>
           <div class="game-actions">
             <button class="btn btn-primary" onclick="openNotifyModal('Zombi Hayatta Kalma')" data-i18n="btn_notify">Ön Kayıt</button>
@@ -1233,42 +1639,58 @@
   <section id="roadmap" class="roadmap-wrap">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="road_tag">GELİŞTİRME TAKVİMİ</span>
+        <span class="section-tag" data-i18n="road_tag">🗺️ GELİŞTİRME TAKVİMİ</span>
         <h2 data-i18n="road_title">Yol Haritamız</h2>
         <p data-i18n="road_subtitle">Stüdyomuzun aktif olarak üzerinde çalıştığı projeler ve yaklaşan büyük güncellemeler.</p>
       </div>
 
       <div class="roadmap-grid">
-        <div class="road-card">
-          <div class="road-phase">AŞAMA 01 • TAMAMLANDI</div>
-          <h3>Mastermind Champions</h3>
-          <p data-i18n="r1_desc">Google Play Store yayını, zorluk modları, sezon sonu kulüp teklifleri ve denge güncellemeleri.</p>
-          <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
-          <div class="progress-label"><span>Yayında</span><span>100%</span></div>
+        <div class="hud-panel road-card">
+          <div>
+            <div class="road-phase" data-i18n="rp1">AŞAMA 01 • TAMAMLANDI</div>
+            <h3>Mastermind Champions</h3>
+            <p data-i18n="r1_desc">Google Play Store yayını, zorluk modları, sezon sonu kulüp teklifleri ve denge güncellemeleri.</p>
+          </div>
+          <div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+            <div class="progress-label"><span data-i18n="rl1">Yayında</span><span>100%</span></div>
+          </div>
         </div>
 
-        <div class="road-card">
-          <div class="road-phase">AŞAMA 02 • AKTİF</div>
-          <h3>Azheryn Online Alpha</h3>
-          <p data-i18n="r2_desc">6 sınıfın 30 skill animasyonu, silah efektleri, köy meydanı haritası ve mitolojik atmosfer geliştirme.</p>
-          <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
-          <div class="progress-label"><span>Geliştiriliyor</span><span>72%</span></div>
+        <div class="hud-panel road-card">
+          <div>
+            <div class="road-phase" data-i18n="rp2">AŞAMA 02 • AKTİF</div>
+            <h3>Azheryn Online Alpha</h3>
+            <p data-i18n="r2_desc">6 sınıfın 30 skill animasyonu, silah efektleri, köy meydanı haritası ve mitolojik atmosfer geliştirme.</p>
+          </div>
+          <div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
+            <div class="progress-label"><span data-i18n="rl2">Geliştiriliyor</span><span>72%</span></div>
+          </div>
         </div>
 
-        <div class="road-card">
-          <div class="road-phase">AŞAMA 03 • YAKINDA</div>
-          <h3>Azheryn Kapalı Beta</h3>
-          <p data-i18n="r3_desc">Ön kayıt olan oyuncularla çok oyunculu test, PvP dengesi ve sunucu performans optimizasyonu.</p>
-          <div class="progress-bar"><div class="progress-fill" style="width: 35%;"></div></div>
-          <div class="progress-label"><span>Hazırlık</span><span>35%</span></div>
+        <div class="hud-panel road-card">
+          <div>
+            <div class="road-phase" data-i18n="rp3">AŞAMA 03 • YAKINDA</div>
+            <h3 data-i18n="rt3">Azheryn Kapalı Beta</h3>
+            <p data-i18n="r3_desc">Ön kayıt olan oyuncularla çok oyunculu test, PvP dengesi ve sunucu performans optimizasyonu.</p>
+          </div>
+          <div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 35%;"></div></div>
+            <div class="progress-label"><span data-i18n="rl3">Hazırlık</span><span>35%</span></div>
+          </div>
         </div>
 
-        <div class="road-card">
-          <div class="road-phase">AŞAMA 04 • PLANLANAN</div>
-          <h3 data-i18n="zom_title">Zombi Hayatta Kalma</h3>
-          <p data-i18n="r4_desc">Harita tasarımı, hayatta kalma mekanikleri, silah üretimi ve ilk oynanış prototipinin duyurulması.</p>
-          <div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div>
-          <div class="progress-label"><span>Konsept & Prototip</span><span>20%</span></div>
+        <div class="hud-panel road-card">
+          <div>
+            <div class="road-phase" data-i18n="rp4">AŞAMA 04 • PLANLANAN</div>
+            <h3 data-i18n="zom_title">Zombi Hayatta Kalma</h3>
+            <p data-i18n="r4_desc">Harita tasarımı, hayatta kalma mekanikleri, silah üretimi ve ilk oynanış prototipinin duyurulması.</p>
+          </div>
+          <div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div>
+            <div class="progress-label"><span data-i18n="rl4">Konsept & Prototip</span><span>20%</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1281,8 +1703,8 @@
         <img src="banner.jpg" alt="Kurdomex Studio Banner" />
       </div>
       <div>
-        <span class="section-tag" data-i18n="about_tag">STÜDYOMUZ HAKKINDA</span>
-        <h2 style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 14px;" data-i18n="about_title">Hayal Et, Tasarla, Oyna</h2>
+        <span class="section-tag" data-i18n="about_tag">🏆 STÜDYOMUZ HAKKINDA</span>
+        <h2 style="font-size: clamp(1.6rem, 3vw, 2.35rem); margin-bottom: 14px;" data-i18n="about_title">Hayal Et, Tasarla, Oyna</h2>
         <p style="color: var(--muted);" data-i18n="about_desc">
           Kurdomex Studio, sıradan mobil oyunların dışına çıkıp oyunculara gerçek rekabet, derin ilerleme hissi ve akıcı görsel deneyim sunmak için kuruldu. Her projemizde oyuncu geri bildirimlerini merkeze alıyoruz.
         </p>
@@ -1309,10 +1731,10 @@
   </section>
 
   <!-- FAQ Section -->
-  <section id="faq" style="background: var(--bg-alt); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+  <section id="faq" style="background: rgba(11, 16, 32, 0.9); border-top: 1px solid rgba(255, 190, 59, 0.16); border-bottom: 1px solid rgba(255, 190, 59, 0.16);">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="faq_tag">MERAK EDİLENLER</span>
+        <span class="section-tag" data-i18n="faq_tag">❓ MERAK EDİLENLER</span>
         <h2 data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
       </div>
       <div class="faq-list">
@@ -1350,7 +1772,7 @@
           </button>
           <div class="faq-a">
             <span data-i18n="faq4_a">Güncel gizlilik politikamızı her zaman</span>
-            <a href="https://sites.google.com/view/mastermindchampions/program" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline;">buradan inceleyebilirsiniz</a>.
+            <a href="https://sites.google.com/view/mastermindchampions/program" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline;" data-i18n="faq4_link">buradan inceleyebilirsiniz</a>.
           </div>
         </div>
       </div>
@@ -1361,13 +1783,13 @@
   <section id="contact">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="contact_tag">İLETİŞİM & DESTEK</span>
+        <span class="section-tag" data-i18n="contact_tag">📩 İLETİŞİM & DESTEK</span>
         <h2 data-i18n="contact_title">Bizimle İletişime Geçin</h2>
         <p data-i18n="contact_subtitle">Destek talepleri, beta başvuruları, iş birlikleri veya oyun önerileriniz için bize doğrudan yazabilirsiniz.</p>
       </div>
 
       <div class="contact-grid">
-        <div class="contact-card">
+        <div class="hud-panel contact-card">
           <h3 style="margin-bottom: 10px;" data-i18n="direct_mail_t">Resmi E-posta Adresimiz</h3>
           <p style="color: var(--muted); font-size: 0.94rem;" data-i18n="direct_mail_d">
             Tüm teknik destek, Google Play geri bildirimleri ve iş birliği mesajları için resmi iletişim kanalımız:
@@ -1376,31 +1798,31 @@
             <code id="studioEmail">babahakan971@gmail.com</code>
             <button class="btn btn-ghost" style="padding: 8px 14px; font-size: 0.82rem;" onclick="copyEmail()" data-i18n="btn_copy">Kopyala</button>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;">
             <a href="mailto:babahakan971@gmail.com?subject=Kurdomex%20Studio%20%C4%B0leti%C5%9Fim" class="btn btn-primary" data-i18n="btn_sendmail">Gmail / E-posta Aç</a>
             <a href="https://sites.google.com/view/mastermindchampions/program" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="nav_privacy">Gizlilik Politikası</a>
           </div>
         </div>
 
-        <div class="contact-card">
+        <div class="hud-panel contact-card">
           <h3 style="margin-bottom: 14px;" data-i18n="form_title">Hızlı Mesaj Gönder</h3>
           <form id="contactForm">
             <div class="form-group">
               <label for="senderName" data-i18n="f_name">Adınız</label>
-              <input type="text" id="senderName" required placeholder="Örn: Ahmet" />
+              <input type="text" id="senderName" required data-i18n-placeholder="ph_name" placeholder="Örn: Ahmet" />
             </div>
             <div class="form-group">
               <label for="senderTopic" data-i18n="f_topic">Konu</label>
               <select id="senderTopic">
-                <option value="Mastermind Champions Destek">Mastermind Champions — Destek / Öneri</option>
-                <option value="Azheryn Online Ön Kayıt">Azheryn Online — Kapalı Beta / Ön Kayıt</option>
-                <option value="Zombi Hayatta Kalma Ön Kayıt">Zombi Hayatta Kalma — Bilgi / Ön Kayıt</option>
-                <option value="İş Birliği & Genel">İş Birliği & Genel İletişim</option>
+                <option value="Mastermind Champions" data-i18n="opt_mc">Mastermind Champions — Destek / Öneri</option>
+                <option value="Azheryn Online" data-i18n="opt_azh">Azheryn Online — Kapalı Beta / Ön Kayıt</option>
+                <option value="Zombi Hayatta Kalma" data-i18n="opt_zom">Zombi Hayatta Kalma — Bilgi / Ön Kayıt</option>
+                <option value="Genel" data-i18n="opt_gen">İş Birliği & Genel İletişim</option>
               </select>
             </div>
             <div class="form-group">
               <label for="senderMsg" data-i18n="f_msg">Mesajınız</label>
-              <textarea id="senderMsg" rows="4" required placeholder="Mesajınızı buraya yazın..."></textarea>
+              <textarea id="senderMsg" rows="4" required data-i18n-placeholder="ph_msg" placeholder="Mesajınızı buraya yazın..."></textarea>
             </div>
             <button type="submit" class="btn btn-gold" style="width: 100%;" data-i18n="f_submit">E-posta ile Gönder</button>
           </form>
@@ -1414,7 +1836,9 @@
     <div class="container">
       <div class="footer-grid">
         <a href="#top" class="brand">
-          <img src="logo.jpg" alt="Kurdomex Studio" />
+          <div class="brand-logo-wrap">
+            <img src="logo.jpg" alt="Kurdomex Studio" />
+          </div>
           <div class="brand-text">
             <span class="brand-name">KURDOMEX STUDIO</span>
             <span class="brand-sub">Play • Dream • Create</span>
@@ -1430,7 +1854,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Kurdomex Studio. Tüm hakları saklıdır.</span>
+        <span data-i18n="footer_rights">© 2026 Kurdomex Studio. Tüm hakları saklıdır.</span>
         <span>kurdomexstudio.github.io</span>
       </div>
     </div>
@@ -1438,7 +1862,7 @@
 
   <!-- Game Details Modal -->
   <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
+    <div class="hud-panel modal-box">
       <button class="modal-close" onclick="closeModal('gameModal')" aria-label="Kapat">×</button>
       <div class="modal-header">
         <img id="mIcon" src="" alt="Game Icon" />
@@ -1448,9 +1872,9 @@
           <div id="mGenre" style="font-size: 0.86rem; color: var(--muted);"></div>
         </div>
       </div>
-      <p id="mDesc" style="color: #d6def5; font-size: 0.95rem;"></p>
+      <p id="mDesc" style="color: #dce4fb; font-size: 0.95rem;"></p>
       <ul id="mFeatures" class="modal-features"></ul>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a id="mPrimaryBtn" href="#" target="_blank" rel="noopener" class="btn btn-gold" style="flex: 1;"></a>
         <button class="btn btn-ghost" onclick="closeModal('gameModal')" data-i18n="btn_close">Kapat</button>
       </div>
@@ -1459,7 +1883,7 @@
 
   <!-- Pre-register / Notify Modal -->
   <div class="modal-backdrop" id="notifyModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
+    <div class="hud-panel modal-box">
       <button class="modal-close" onclick="closeModal('notifyModal')" aria-label="Kapat">×</button>
       <h3 id="notifyTitle" style="margin-bottom: 10px;">Ön Kayıt</h3>
       <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 18px;" data-i18n="notify_desc">
@@ -1468,12 +1892,12 @@
       <form id="notifyForm">
         <input type="hidden" id="notifyGameInput" />
         <div class="form-group">
-          <label for="notifyUserName" data-i18n="f_name">Adınız / Oyuncu Adınız</label>
-          <input type="text" id="notifyUserName" required placeholder="Örn: KaelenTR" />
+          <label for="notifyUserName" data-i18n="f_player">Adınız / Oyuncu Adınız</label>
+          <input type="text" id="notifyUserName" required placeholder="KaelenTR" />
         </div>
         <div class="form-group">
-          <label for="notifyUserEmail">E-posta Adresiniz</label>
-          <input type="email" id="notifyUserEmail" required placeholder="ornek@gmail.com" />
+          <label for="notifyUserEmail" data-i18n="f_email">E-posta Adresiniz</label>
+          <input type="email" id="notifyUserEmail" required placeholder="email@gmail.com" />
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="notify_submit">Ön Kayıt Talebi Gönder</button>
       </form>
@@ -1481,10 +1905,10 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <button id="scrollTopBtn" aria-label="Yukarı Çık">↑</button>
+  <button id="scrollTopBtn" aria-label="Yukarı Çık">▲</button>
 
   <script>
-    // Floating Ambient Particles
+    // Floating Ambient Sparks
     const canvas = document.getElementById('particles-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -1494,14 +1918,14 @@
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 52; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -Math.random() * 0.45 - 0.15,
-        color: Math.random() > 0.5 ? 'rgba(245, 185, 66, 0.55)' : 'rgba(230, 57, 70, 0.5)'
+        r: Math.random() * 2.2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -Math.random() * 0.55 - 0.18,
+        color: i % 3 === 0 ? 'rgba(255, 190, 59, 0.65)' : (i % 3 === 1 ? 'rgba(255, 59, 78, 0.55)' : 'rgba(56, 189, 248, 0.55)')
       });
     }
     function animateParticles() {
@@ -1565,86 +1989,440 @@
       });
     });
 
+    // i18n Full Dictionary (7 Languages)
+    const i18n = {
+      tr: {
+        flag: "🇹🇷", code: "TR", name: "Türkçe",
+        nav_games: "Oyunlar", nav_roadmap: "Yol Haritası", nav_about: "Stüdyo", nav_faq: "SSS", nav_contact: "İletişim", nav_privacy: "Gizlilik Politikası", nav_play: "▶ Google Play",
+        hero_badge: "Bağımsız Mobil Oyun Stüdyosu", hero_title_1: "Yeni Nesil Mobil", hero_title_2: "Oyun Dünyaları",
+        hero_desc: "Kurdomex Studio olarak futbol menajerliğinden epik 3D MMORPG evrenlerine ve nefes kesen hayatta kalma maceralarına kadar yüksek tempolu, unutulmaz Android oyunları geliştiriyoruz.",
+        hero_explore: "🎮 Oyunları Keşfet", hero_download: "🏆 Mastermind Champions'ı İndir", hero_contact: "Bize Ulaşın",
+        stat_projects: "Aktif Oyun Projesi", stat_platform: "Google Play Odaklı", stat_year: "Yeni MMORPG & Hayatta Kalma",
+        hero_card_desc: "Play • Dream • Create — Tutkuyla kodlanan mobil deneyimler.",
+        pill_mgr: "⚽ Menajerlik", pill_surv: "🧟 Hayatta Kalma",
+        games_tag: "⚔️ OYUN VİTRİNİ", games_title: "Oyunlarımız", games_subtitle: "Şu an Google Play'de yayında olan oyunumuzu hemen indirin veya yakında çıkacak yeni projelerimiz için ön kayıt olun.",
+        filter_all: "Tümü (3)", filter_live: "Yayında (1)", filter_upcoming: "Yakında (2)",
+        badge_live: "Google Play'de Yayında", badge_dev: "Geliştiriliyor", badge_soon: "Yakında",
+        mc_genre: "Futbol Menajerlik & Strateji", mc_desc: "Kendi kulübünü yönet, taktiğini kur, transfer piyasasını salla ve şampiyonluk kupasını kaldır! Orta ve Zor zorluk seviyeleriyle gerçek menajerlik heyecanı.",
+        tag_tactics: "Taktik & Lig", tag_offers: "Sezon Teklifleri",
+        azh_genre: "3D Aksiyon MMORPG", azh_desc: "6 benzersiz karakter sınıfı, 30 özel yetenek, efsanevi silah parlamaları ve destansı PvP savaşları! Aydınlık mitolojik diyarlarda kendi efsaneni yazmaya hazırlan.",
+        tag_classes: "6 Sınıf • 30 Skill",
+        zom_title: "Zombi Hayatta Kalma", zom_genre: "Kıyamet Sonrası Hayatta Kalma", zom_desc: "Salgın sonrası terk edilmiş şehirlerde hayatta kal! Kaynak topla, silahlarını geliştir, karanlık çöktüğünde zombi sürülerine karşı üssünü savun.",
+        tag_surv: "Hayatta Kalma", tag_zomb: "Zombi Aksiyon", tag_base: "Üs Savunması",
+        btn_download: "İndir", btn_details: "Detaylar", btn_notify: "Ön Kayıt", btn_close: "Kapat",
+        road_tag: "🗺️ GELİŞTİRME TAKVİMİ", road_title: "Yol Haritamız", road_subtitle: "Stüdyomuzun aktif olarak üzerinde çalıştığı projeler ve yaklaşan büyük güncellemeler.",
+        rp1: "AŞAMA 01 • TAMAMLANDI", rl1: "Yayında", r1_desc: "Google Play Store yayını, zorluk modları, sezon sonu kulüp teklifleri ve denge güncellemeleri.",
+        rp2: "AŞAMA 02 • AKTİF", rl2: "Geliştiriliyor", r2_desc: "6 sınıfın 30 skill animasyonu, silah efektleri, köy meydanı haritası ve mitolojik atmosfer geliştirme.",
+        rp3: "AŞAMA 03 • YAKINDA", rt3: "Azheryn Kapalı Beta", rl3: "Hazırlık", r3_desc: "Ön kayıt olan oyuncularla çok oyunculu test, PvP dengesi ve sunucu performans optimizasyonu.",
+        rp4: "AŞAMA 04 • PLANLANAN", rl4: "Konsept & Prototip", r4_desc: "Harita tasarımı, hayatta kalma mekanikleri, silah üretimi ve ilk oynanış prototipinin duyurulması.",
+        about_tag: "🏆 STÜDYOMUZ HAKKINDA", about_title: "Hayal Et, Tasarla, Oyna", about_desc: "Kurdomex Studio, sıradan mobil oyunların dışına çıkıp oyunculara gerçek rekabet, derin ilerleme hissi ve akıcı görsel deneyim sunmak için kuruldu. Her projemizde oyuncu geri bildirimlerini merkeze alıyoruz.",
+        p1_t: "Yüksek Tempo", p1_d: "Sıkıcı beklemeler yerine her an aksiyon ve strateji odaklı oynanış.",
+        p2_t: "Özgün Atmosfer", p2_d: "Canlı renk paletleri, akıcı efektler ve karakteristik dünya tasarımı.",
+        p3_t: "Mobil Optimizasyon", p3_d: "Geniş Android cihaz yelpazesinde yüksek FPS ve akıcı performans.",
+        p4_t: "Şeffaf & Güvenli", p4_d: "Google Play politikalarına tam uyumlu ve kullanıcı gizliliğine saygılı yapı.",
+        faq_tag: "❓ MERAK EDİLENLER", faq_title: "Sıkça Sorulan Sorular",
+        faq1_q: "Kurdomex Studio oyunları ücretsiz mi?", faq1_a: "Evet, Mastermind Champions ve yakında çıkacak Azheryn Online ile Zombi Hayatta Kalma oyunlarımız Google Play Store'dan ücretsiz olarak indirilebilecek.",
+        faq2_q: "Azheryn Online ne zaman çıkış yapacak?", faq2_a: "Azheryn Online şu anda aktif geliştirme aşamasındadır. Yukarıdaki \"Ön Kayıt\" butonundan bize e-posta göndererek kapalı beta testlerine ilk katılan oyuncular arasında yer alabilirsiniz.",
+        faq3_q: "Oyun içi hata veya önerimi nasıl iletebilirim?", faq3_a: "Aşağıdaki iletişim formunu kullanabilir veya doğrudan babahakan971@gmail.com adresine e-posta gönderebilirsiniz. Tüm oyuncu mesajları tek tek incelenmektedir.",
+        faq4_q: "Gizlilik politikanıza nereden ulaşabilirim?", faq4_a: "Güncel gizlilik politikamızı her zaman", faq4_link: "buradan inceleyebilirsiniz",
+        contact_tag: "📩 İLETİŞİM & DESTEK", contact_title: "Bizimle İletişime Geçin", contact_subtitle: "Destek talepleri, beta başvuruları, iş birlikleri veya oyun önerileriniz için bize doğrudan yazabilirsiniz.",
+        direct_mail_t: "Resmi E-posta Adresimiz", direct_mail_d: "Tüm teknik destek, Google Play geri bildirimleri ve iş birliği mesajları için resmi iletişim kanalımız:",
+        btn_copy: "Kopyala", btn_sendmail: "Gmail / E-posta Aç", form_title: "Hızlı Mesaj Gönder",
+        f_name: "Adınız", f_player: "Adınız / Oyuncu Adınız", f_email: "E-posta Adresiniz", f_topic: "Konu", f_msg: "Mesajınız", f_submit: "E-posta ile Gönder",
+        ph_name: "Örn: Ahmet", ph_msg: "Mesajınızı buraya yazın...",
+        opt_mc: "Mastermind Champions — Destek / Öneri", opt_azh: "Azheryn Online — Kapalı Beta / Ön Kayıt", opt_zom: "Zombi Hayatta Kalma — Bilgi / Ön Kayıt", opt_gen: "İş Birliği & Genel İletişim",
+        footer_rights: "© 2026 Kurdomex Studio. Tüm hakları saklıdır.",
+        notify_desc: "Oyun beta veya erken erişime açıldığında haberdar olmak için aşağıdan hızlıca ön kayıt talebi oluşturabilirsiniz.", notify_submit: "Ön Kayıt Talebi Gönder",
+        toast_lang: "Dil Türkçe olarak değiştirildi", toast_copy: "E-posta kopyalandı: "
+      },
+      en: {
+        flag: "🇬🇧", code: "EN", name: "English",
+        nav_games: "Games", nav_roadmap: "Roadmap", nav_about: "Studio", nav_faq: "FAQ", nav_contact: "Contact", nav_privacy: "Privacy Policy", nav_play: "▶ Google Play",
+        hero_badge: "Indie Mobile Game Studio", hero_title_1: "Next-Gen Mobile", hero_title_2: "Gaming Worlds",
+        hero_desc: "At Kurdomex Studio, we craft unforgettable high-tempo Android games—from deep football management to epic 3D MMORPG realms and intense survival adventures.",
+        hero_explore: "🎮 Explore Games", hero_download: "🏆 Download Mastermind Champions", hero_contact: "Contact Us",
+        stat_projects: "Active Game Projects", stat_platform: "Google Play Focused", stat_year: "Upcoming MMORPG & Survival",
+        hero_card_desc: "Play • Dream • Create — Mobile experiences crafted with passion.",
+        pill_mgr: "⚽ Manager", pill_surv: "🧟 Survival",
+        games_tag: "⚔️ GAME SHOWCASE", games_title: "Our Games", games_subtitle: "Download our live title on Google Play or pre-register for our upcoming worlds.",
+        filter_all: "All (3)", filter_live: "Live (1)", filter_upcoming: "Upcoming (2)",
+        badge_live: "Live on Google Play", badge_dev: "In Development", badge_soon: "Coming Soon",
+        mc_genre: "Football Manager & Strategy", mc_desc: "Manage your club, build winning tactics, dominate transfers and lift the trophy! True football management challenge with Medium and Hard modes.",
+        tag_tactics: "Tactics & League", tag_offers: "Season Offers",
+        azh_genre: "3D Action MMORPG", azh_desc: "6 unique classes, 30 custom skills, glowing enchanted weapons and intense PvP battles! Forge your legend in bright mythological realms.",
+        tag_classes: "6 Classes • 30 Skills",
+        zom_title: "Zombie Survival", zom_genre: "Post-Apocalyptic Survival", zom_desc: "Survive abandoned cities after the outbreak! Scavenge resources, upgrade your gear and defend your shelter against waves of zombies at night.",
+        tag_surv: "Survival", tag_zomb: "Zombie Action", tag_base: "Base Defense",
+        btn_download: "Download", btn_details: "Details", btn_notify: "Pre-Register", btn_close: "Close",
+        road_tag: "🗺️ DEVELOPMENT TIMELINE", road_title: "Our Roadmap", road_subtitle: "Active studio projects and upcoming major milestones.",
+        rp1: "PHASE 01 • COMPLETED", rl1: "Live", r1_desc: "Google Play launch, difficulty modes, end-of-season club offers and balance updates.",
+        rp2: "PHASE 02 • ACTIVE", rl2: "In Development", r2_desc: "30 custom skill animations across 6 classes, weapon aura VFX, village plaza and mythological backdrop.",
+        rp3: "PHASE 03 • UPCOMING", rt3: "Azheryn Closed Beta", rl3: "Preparing", r3_desc: "Closed multiplayer beta for pre-registered players, PvP tuning and server optimization.",
+        rp4: "PHASE 04 • PLANNED", rl4: "Concept & Prototype", r4_desc: "Map design, survival mechanics, weapon crafting and first playable prototype reveal.",
+        about_tag: "🏆 ABOUT OUR STUDIO", about_title: "Dream It, Build It, Play It", about_desc: "Kurdomex Studio was built to go beyond ordinary mobile games, delivering true competition, deep progression and crisp visuals driven by player feedback.",
+        p1_t: "High Tempo", p1_d: "Action and strategy-focused gameplay with zero boring filler.",
+        p2_t: "Original Worlds", p2_d: "Vibrant color palettes, smooth effects and memorable art direction.",
+        p3_t: "Mobile Optimized", p3_d: "Smooth FPS and responsive performance across Android devices.",
+        p4_t: "Safe & Transparent", p4_d: "Fully compliant with Google Play policies and committed to user privacy.",
+        faq_tag: "❓ COMMON QUESTIONS", faq_title: "Frequently Asked Questions",
+        faq1_q: "Are Kurdomex Studio games free to play?", faq1_a: "Yes! Mastermind Champions and our upcoming titles Azheryn Online and Zombie Survival will be free to download on Google Play.",
+        faq2_q: "When will Azheryn Online release?", faq2_a: "Azheryn Online is currently in active development. Click \"Pre-Register\" above to join the first wave of closed beta testers.",
+        faq3_q: "How can I report a bug or share feedback?", faq3_a: "Use the contact form below or email babahakan971@gmail.com directly. Every message is carefully reviewed.",
+        faq4_q: "Where can I read your Privacy Policy?", faq4_a: "You can always view our up-to-date Privacy Policy", faq4_link: "right here",
+        contact_tag: "📩 CONTACT & SUPPORT", contact_title: "Get in Touch", contact_subtitle: "Reach out for support, beta access, partnerships or game feedback.",
+        direct_mail_t: "Official Email", direct_mail_d: "Our official channel for player support, Google Play inquiries and collaborations:",
+        btn_copy: "Copy", btn_sendmail: "Open Email App", form_title: "Send a Quick Message",
+        f_name: "Your Name", f_player: "Your Name / Gamertag", f_email: "Your Email", f_topic: "Topic", f_msg: "Message", f_submit: "Send via Email",
+        ph_name: "e.g. Alex", ph_msg: "Write your message here...",
+        opt_mc: "Mastermind Champions — Support / Feedback", opt_azh: "Azheryn Online — Closed Beta / Pre-Register", opt_zom: "Zombie Survival — Info / Pre-Register", opt_gen: "Partnerships & General",
+        footer_rights: "© 2026 Kurdomex Studio. All rights reserved.",
+        notify_desc: "Submit a quick pre-registration request to be notified as soon as beta or early access opens.", notify_submit: "Send Pre-Registration",
+        toast_lang: "Language switched to English", toast_copy: "Email copied: "
+      },
+      es: {
+        flag: "🇪🇸", code: "ES", name: "Español",
+        nav_games: "Juegos", nav_roadmap: "Hoja de Ruta", nav_about: "Estudio", nav_faq: "Preguntas", nav_contact: "Contacto", nav_privacy: "Privacidad", nav_play: "▶ Google Play",
+        hero_badge: "Estudio Independiente de Juegos Móviles", hero_title_1: "Mundos de Juego", hero_title_2: "de Nueva Generación",
+        hero_desc: "En Kurdomex Studio creamos juegos Android inolvidables: desde gestión de fútbol hasta épicos MMORPG 3D e intensas aventuras de supervivencia.",
+        hero_explore: "🎮 Explorar Juegos", hero_download: "🏆 Descargar Mastermind Champions", hero_contact: "Contáctanos",
+        stat_projects: "Proyectos Activos", stat_platform: "Enfocado en Google Play", stat_year: "Nuevo MMORPG y Supervivencia",
+        hero_card_desc: "Play • Dream • Create — Experiencias móviles hechas con pasión.",
+        pill_mgr: "⚽ Mánager", pill_surv: "🧟 Supervivencia",
+        games_tag: "⚔️ CATÁLOGO DE JUEGOS", games_title: "Nuestros Juegos", games_subtitle: "Descarga nuestro juego ya disponible en Google Play o pre-regístrate para los próximos lanzamientos.",
+        filter_all: "Todos (3)", filter_live: "Disponibles (1)", filter_upcoming: "Próximamente (2)",
+        badge_live: "Disponible en Google Play", badge_dev: "En Desarrollo", badge_soon: "Próximamente",
+        mc_genre: "Mánager de Fútbol y Estrategia", mc_desc: "¡Dirige tu club, diseña tácticas ganadoras, domina los fichajes y levanta la copa! Auténtico reto futbolístico con modos Medio y Difícil.",
+        tag_tactics: "Tácticas y Liga", tag_offers: "Ofertas de Clubes",
+        azh_genre: "MMORPG de Acción 3D", azh_desc: "¡6 clases únicas, 30 habilidades especiales, armas encantadas y batallas PvP épicas! Forja tu leyenda en brillantes reinos mitológicos.",
+        tag_classes: "6 Clases • 30 Skills",
+        zom_title: "Supervivencia Zombi", zom_genre: "Supervivencia Post-Apocalíptica", zom_desc: "¡Sobrevive en ciudades abandonadas tras el brote! Recolecta recursos, mejora tu equipo y defiende tu refugio de las hordas nocturnas.",
+        tag_surv: "Supervivencia", tag_zomb: "Acción Zombi", tag_base: "Defensa de Base",
+        btn_download: "Descargar", btn_details: "Detalles", btn_notify: "Pre-Registro", btn_close: "Cerrar",
+        road_tag: "🗺️ CALENDARIO", road_title: "Nuestra Hoja de Ruta", road_subtitle: "Proyectos activos del estudio y próximos grandes hitos.",
+        rp1: "FASE 01 • COMPLETADA", rl1: "Disponible", r1_desc: "Lanzamiento en Google Play, modos de dificultad, ofertas de fin de temporada y mejoras.",
+        rp2: "FASE 02 • ACTIVA", rl2: "En Desarrollo", r2_desc: "30 animaciones de habilidades, efectos de armas, plaza central y arquitectura mitológica.",
+        rp3: "FASE 03 • PRÓXIMAMENTE", rt3: "Beta Cerrada de Azheryn", rl3: "Preparación", r3_desc: "Beta multijugador para jugadores pre-registrados, balance PvP y optimización.",
+        rp4: "FASE 04 • PLANEADA", rl4: "Concepto y Prototipo", r4_desc: "Diseño de mapas, mecánicas de supervivencia, creación de armas y primer prototipo.",
+        about_tag: "🏆 SOBRE EL ESTUDIO", about_title: "Sueña, Crea y Juega", about_desc: "Kurdomex Studio nació para superar los juegos móviles comunes, ofreciendo verdadera competencia, progresión profunda y gráficos fluidos.",
+        p1_t: "Alto Ritmo", p1_d: "Jugabilidad enfocada en acción y estrategia sin esperas aburridas.",
+        p2_t: "Mundos Originales", p2_d: "Paletas vibrantes, efectos fluidos y dirección artística única.",
+        p3_t: "Optimización Móvil", p3_d: "FPS estables y gran rendimiento en dispositivos Android.",
+        p4_t: "Seguro y Transparente", p4_d: "Cumplimiento total con Google Play y respeto a la privacidad.",
+        faq_tag: "❓ PREGUNTAS FRECUENTES", faq_title: "Dudas Comunes",
+        faq1_q: "¿Los juegos de Kurdomex Studio son gratis?", faq1_a: "¡Sí! Mastermind Champions y los próximos Azheryn Online y Supervivencia Zombi se podrán descargar gratis en Google Play.",
+        faq2_q: "¿Cuándo saldrá Azheryn Online?", faq2_a: "Azheryn Online está en desarrollo activo. Usa el botón \"Pre-Registro\" para unirte a la primera fase de beta cerrada.",
+        faq3_q: "¿Cómo puedo reportar un error o enviar sugerencias?", faq3_a: "Usa el formulario de contacto o escríbenos a babahakan971@gmail.com. Leemos todos los mensajes.",
+        faq4_q: "¿Dónde puedo ver la Política de Privacidad?", faq4_a: "Puedes consultar nuestra política actualizada", faq4_link: "aquí mismo",
+        contact_tag: "📩 CONTACTO Y SOPORTE", contact_title: "Contáctanos", contact_subtitle: "Escríbenos para soporte técnico, acceso beta, colaboraciones o sugerencias.",
+        direct_mail_t: "Correo Oficial", direct_mail_d: "Nuestro canal oficial para soporte de jugadores y colaboraciones:",
+        btn_copy: "Copiar", btn_sendmail: "Abrir Correo", form_title: "Enviar Mensaje Rápido",
+        f_name: "Tu Nombre", f_player: "Nombre / Apodo", f_email: "Tu Correo", f_topic: "Asunto", f_msg: "Mensaje", f_submit: "Enviar por Correo",
+        ph_name: "Ej: Carlos", ph_msg: "Escribe tu mensaje aquí...",
+        opt_mc: "Mastermind Champions — Soporte / Sugerencia", opt_azh: "Azheryn Online — Beta Cerrada / Pre-Registro", opt_zom: "Supervivencia Zombi — Info / Pre-Registro", opt_gen: "Colaboraciones y General",
+        footer_rights: "© 2026 Kurdomex Studio. Todos los derechos reservados.",
+        notify_desc: "Envía una solicitud rápida de pre-registro para recibir aviso en cuanto abra la beta.", notify_submit: "Enviar Pre-Registro",
+        toast_lang: "Idioma cambiado a Español", toast_copy: "Correo copiado: "
+      },
+      de: {
+        flag: "🇩🇪", code: "DE", name: "Deutsch",
+        nav_games: "Spiele", nav_roadmap: "Roadmap", nav_about: "Studio", nav_faq: "FAQ", nav_contact: "Kontakt", nav_privacy: "Datenschutz", nav_play: "▶ Google Play",
+        hero_badge: "Unabhängiges Mobile-Game-Studio", hero_title_1: "Mobile Spielwelten", hero_title_2: "der nächsten Generation",
+        hero_desc: "Bei Kurdomex Studio entwickeln wir packende Android-Spiele – von tiefgehendem Fußball-Management über epische 3D-MMORPGs bis hin zu Survival-Action.",
+        hero_explore: "🎮 Spiele entdecken", hero_download: "🏆 Mastermind Champions laden", hero_contact: "Kontakt",
+        stat_projects: "Aktive Projekte", stat_platform: "Google Play Fokus", stat_year: "Neues MMORPG & Survival",
+        hero_card_desc: "Play • Dream • Create — Mobile Erlebnisse mit Leidenschaft.",
+        pill_mgr: "⚽ Manager", pill_surv: "🧟 Survival",
+        games_tag: "⚔️ SPIELE-SHOWCASE", games_title: "Unsere Spiele", games_subtitle: "Lade unser aktuelles Spiel im Google Play Store herunter oder registriere dich für kommende Titel.",
+        filter_all: "Alle (3)", filter_live: "Live (1)", filter_upcoming: "Demnächst (2)",
+        badge_live: "Auf Google Play", badge_dev: "In Entwicklung", badge_soon: "Demnächst",
+        mc_genre: "Fußballmanager & Strategie", mc_desc: "Führe deinen Verein, entwickle Taktiken, meistere Transfers und hol den Pokal! Echte Herausforderung im Mittel- und Schwer-Modus.",
+        tag_tactics: "Taktik & Liga", tag_offers: "Saison-Angebote",
+        azh_genre: "3D Action-MMORPG", azh_desc: "6 einzigartige Klassen, 30 Spezialfähigkeiten, leuchtende Waffen und epische PvP-Kämpfe in strahlenden mythologischen Welten.",
+        tag_classes: "6 Klassen • 30 Skills",
+        zom_title: "Zombie Survival", zom_genre: "Postapokalyptisches Survival", zom_desc: "Überlebe in verlassenen Städten! Sammle Ressourcen, verbessere Waffen und verteidige deine Basis nachts gegen Zombie-Horden.",
+        tag_surv: "Survival", tag_zomb: "Zombie-Action", tag_base: "Basisverteidigung",
+        btn_download: "Laden", btn_details: "Details", btn_notify: "Vorregistrieren", btn_close: "Schließen",
+        road_tag: "🗺️ ENTWICKLUNGSPLAN", road_title: "Unsere Roadmap", road_subtitle: "Aktive Studio-Projekte und kommende Meilensteine.",
+        rp1: "PHASE 01 • ABGESCHLOSSEN", rl1: "Live", r1_desc: "Google Play Release, Schwierigkeitsgrade, Vereinsangebote und Balance-Updates.",
+        rp2: "PHASE 02 • AKTIV", rl2: "In Entwicklung", r2_desc: "30 Skill-Animationen, Waffeneffekte, Dorfplatz und mythologische Kulisse.",
+        rp3: "PHASE 03 • BALD", rt3: "Azheryn Closed Beta", rl3: "Vorbereitung", r3_desc: "Multiplayer-Beta für vorregistrierte Spieler, PvP-Feinschliff und Server-Tuning.",
+        rp4: "PHASE 04 • GEPLANT", rl4: "Konzept & Prototyp", r4_desc: "Kartendesign, Survival-Mechaniken, Crafting und erster spielbarer Prototyp.",
+        about_tag: "🏆 ÜBER UNSER STUDIO", about_title: "Träumen, Bauen, Spielen", about_desc: "Kurdomex Studio steht für echten Wettbewerb, tiefen Fortschritt und flüssige Grafik – immer nah am Feedback unserer Spieler.",
+        p1_t: "Hohes Tempo", p1_d: "Action- und strategieorientiertes Gameplay ohne langweilige Pausen.",
+        p2_t: "Eigene Welten", p2_d: "Lebendige Farben, flüssige Effekte und unverwechselbarer Stil.",
+        p3_t: "Mobil optimiert", p3_d: "Stabile FPS und starke Performance auf Android-Geräten.",
+        p4_t: "Sicher & Transparent", p4_d: "Vollständig konform mit Google Play-Richtlinien und Datenschutz.",
+        faq_tag: "❓ HÄUFIGE FRAGEN", faq_title: "Häufig gestellte Fragen",
+        faq1_q: "Sind Spiele von Kurdomex Studio kostenlos?", faq1_a: "Ja! Mastermind Champions sowie Azheryn Online und Zombie Survival sind kostenlos bei Google Play verfügbar.",
+        faq2_q: "Wann erscheint Azheryn Online?", faq2_a: "Azheryn Online befindet sich aktiv in Entwicklung. Klicke oben auf \"Vorregistrieren\", um bei der Closed Beta dabei zu sein.",
+        faq3_q: "Wie kann ich Fehler melden oder Feedback geben?", faq3_a: "Nutze das Kontaktformular oder schreibe direkt an babahakan971@gmail.com.",
+        faq4_q: "Wo finde ich die Datenschutzerklärung?", faq4_a: "Unsere aktuelle Datenschutzerklärung findest du", faq4_link: "direkt hier",
+        contact_tag: "📩 KONTAKT & SUPPORT", contact_title: "Kontaktiere uns", contact_subtitle: "Schreib uns für Support, Beta-Zugang, Kooperationen oder Spielideen.",
+        direct_mail_t: "Offizielle E-Mail", direct_mail_d: "Unser offizieller Kanal für Support, Google Play Anfragen und Kooperationen:",
+        btn_copy: "Kopieren", btn_sendmail: "E-Mail öffnen", form_title: "Schnelle Nachricht senden",
+        f_name: "Dein Name", f_player: "Name / Spielername", f_email: "Deine E-Mail", f_topic: "Thema", f_msg: "Nachricht", f_submit: "Per E-Mail senden",
+        ph_name: "z.B. Lukas", ph_msg: "Schreibe deine Nachricht hier...",
+        opt_mc: "Mastermind Champions — Support / Feedback", opt_azh: "Azheryn Online — Closed Beta / Vorregistrierung", opt_zom: "Zombie Survival — Info / Vorregistrierung", opt_gen: "Kooperation & Allgemein",
+        footer_rights: "© 2026 Kurdomex Studio. Alle Rechte vorbehalten.",
+        notify_desc: "Registriere dich kurz vor, um sofort informiert zu werden, sobald die Beta startet.", notify_submit: "Vorregistrierung senden",
+        toast_lang: "Sprache auf Deutsch geändert", toast_copy: "E-Mail kopiert: "
+      },
+      fr: {
+        flag: "🇫🇷", code: "FR", name: "Français",
+        nav_games: "Jeux", nav_roadmap: "Feuille de route", nav_about: "Studio", nav_faq: "FAQ", nav_contact: "Contact", nav_privacy: "Confidentialité", nav_play: "▶ Google Play",
+        hero_badge: "Studio Indépendant de Jeux Mobiles", hero_title_1: "Mondes Mobiles", hero_title_2: "Nouvelle Génération",
+        hero_desc: "Chez Kurdomex Studio, nous créons des jeux Android captivants : gestion de football, MMORPG 3D épiques et survie post-apocalyptique.",
+        hero_explore: "🎮 Explorer les Jeux", hero_download: "🏆 Télécharger Mastermind Champions", hero_contact: "Nous Contacter",
+        stat_projects: "Projets Actifs", stat_platform: "Axé Google Play", stat_year: "Nouveau MMORPG & Survie",
+        hero_card_desc: "Play • Dream • Create — Expériences mobiles créées avec passion.",
+        pill_mgr: "⚽ Manager", pill_surv: "🧟 Survie",
+        games_tag: "⚔️ VITRINE DES JEUX", games_title: "Nos Jeux", games_subtitle: "Téléchargez notre jeu disponible sur Google Play ou préinscrivez-vous pour nos prochains titres.",
+        filter_all: "Tous (3)", filter_live: "En ligne (1)", filter_upcoming: "Bientôt (2)",
+        badge_live: "Sur Google Play", badge_dev: "En Développement", badge_soon: "Bientôt",
+        mc_genre: "Manager de Football & Stratégie", mc_desc: "Dirigez votre club, bâtissez votre tactique, dominez le mercato et remportez le trophée ! Modes Moyen et Difficile inclus.",
+        tag_tactics: "Tactique & Ligue", tag_offers: "Offres de Clubs",
+        azh_genre: "MMORPG d'Action 3D", azh_desc: "6 classes uniques, 30 compétences, armes enchantées et combats PvP épiques dans un univers mythologique lumineux.",
+        tag_classes: "6 Classes • 30 Skills",
+        zom_title: "Survie Zombie", zom_genre: "Survie Post-Apocalyptique", zom_desc: "Survivez dans des villes en ruines ! Collectez des ressources, améliorez vos armes et défendez votre base contre les hordes.",
+        tag_surv: "Survie", tag_zomb: "Action Zombie", tag_base: "Défense de Base",
+        btn_download: "Télécharger", btn_details: "Détails", btn_notify: "Préinscription", btn_close: "Fermer",
+        road_tag: "🗺️ CALENDRIER", road_title: "Feuille de Route", road_subtitle: "Les projets en cours du studio et nos prochaines grandes étapes.",
+        rp1: "PHASE 01 • TERMINÉE", rl1: "En ligne", r1_desc: "Lancement Google Play, niveaux de difficulté, offres de fin de saison et équilibrage.",
+        rp2: "PHASE 02 • ACTIVE", rl2: "En Développement", r2_desc: "30 animations de compétences, effets d'armes, place du village et décors mythologiques.",
+        rp3: "PHASE 03 • BIENTÔT", rt3: "Bêta Fermée Azheryn", rl3: "Préparation", r3_desc: "Tests multijoueurs pour les préinscrits, équilibrage PvP et optimisation serveur.",
+        rp4: "PHASE 04 • PRÉVUE", rl4: "Concept & Prototype", r4_desc: "Design des cartes, mécaniques de survie, fabrication d'armes et premier prototype.",
+        about_tag: "🏆 À PROPOS DU STUDIO", about_title: "Rêver, Créer, Jouer", about_desc: "Kurdomex Studio vise à dépasser les jeux mobiles classiques en offrant une vraie compétition et une progression riche.",
+        p1_t: "Rythme Rapide", p1_d: "Un gameplay centré sur l'action et la stratégie sans temps morts.",
+        p2_t: "Mondes Originaux", p2_d: "Couleurs vibrantes, effets fluides et direction artistique marquante.",
+        p3_t: "Optimisé Mobile", p3_d: "FPS stables et performances fluides sur appareils Android.",
+        p4_t: "Sûr & Transparent", p4_d: "Conforme aux règles Google Play et respectueux de votre vie privée.",
+        faq_tag: "❓ QUESTIONS FRÉQUENTES", faq_title: "Foire aux Questions",
+        faq1_q: "Les jeux Kurdomex Studio sont-ils gratuits ?", faq1_a: "Oui ! Mastermind Champions ainsi qu'Azheryn Online et Survie Zombie seront gratuits sur Google Play.",
+        faq2_q: "Quand sortira Azheryn Online ?", faq2_a: "Azheryn Online est en développement actif. Cliquez sur \"Préinscription\" pour rejoindre la bêta fermée.",
+        faq3_q: "Comment signaler un bug ou envoyer une idée ?", faq3_a: "Utilisez le formulaire ci-dessous ou écrivez à babahakan971@gmail.com.",
+        faq4_q: "Où consulter la Politique de Confidentialité ?", faq4_a: "Vous pouvez consulter notre politique à jour", faq4_link: "juste ici",
+        contact_tag: "📩 CONTACT & SUPPORT", contact_title: "Contactez-nous", contact_subtitle: "Pour le support, l'accès bêta, les partenariats ou vos suggestions.",
+        direct_mail_t: "E-mail Officiel", direct_mail_d: "Notre canal officiel pour le support joueur et les collaborations :",
+        btn_copy: "Copier", btn_sendmail: "Ouvrir l'E-mail", form_title: "Envoyer un Message",
+        f_name: "Votre Nom", f_player: "Nom / Pseudo", f_email: "Votre E-mail", f_topic: "Sujet", f_msg: "Message", f_submit: "Envoyer par E-mail",
+        ph_name: "Ex : Lucas", ph_msg: "Écrivez votre message ici...",
+        opt_mc: "Mastermind Champions — Support / Avis", opt_azh: "Azheryn Online — Bêta Fermée / Préinscription", opt_zom: "Survie Zombie — Info / Préinscription", opt_gen: "Partenariats & Général",
+        footer_rights: "© 2026 Kurdomex Studio. Tous droits réservés.",
+        notify_desc: "Envoyez une demande de préinscription pour être averti dès l'ouverture de la bêta.", notify_submit: "Envoyer la Préinscription",
+        toast_lang: "Langue changée en Français", toast_copy: "E-mail copié : "
+      },
+      pt: {
+        flag: "🇧🇷", code: "PT", name: "Português",
+        nav_games: "Jogos", nav_roadmap: "Roteiro", nav_about: "Estúdio", nav_faq: "FAQ", nav_contact: "Contato", nav_privacy: "Privacidade", nav_play: "▶ Google Play",
+        hero_badge: "Estúdio Independente de Jogos Mobile", hero_title_1: "Mundos Mobile", hero_title_2: "Nova Geração",
+        hero_desc: "No Kurdomex Studio criamos jogos Android inesquecíveis: de gestão de futebol a MMORPGs 3D épicos e sobrevivência intensa.",
+        hero_explore: "🎮 Explorar Jogos", hero_download: "🏆 Baixar Mastermind Champions", hero_contact: "Fale Conosco",
+        stat_projects: "Projetos Ativos", stat_platform: "Foco em Google Play", stat_year: "Novo MMORPG & Sobrevivência",
+        hero_card_desc: "Play • Dream • Create — Experiências mobile feitas com paixão.",
+        pill_mgr: "⚽ Manager", pill_surv: "🧟 Sobrevivência",
+        games_tag: "⚔️ VITRINE DE JOGOS", games_title: "Nossos Jogos", games_subtitle: "Baixe nosso jogo já disponível no Google Play ou faça o pré-registro para os próximos lançamentos.",
+        filter_all: "Todos (3)", filter_live: "Disponíveis (1)", filter_upcoming: "Em Breve (2)",
+        badge_live: "No Google Play", badge_dev: "Em Desenvolvimento", badge_soon: "Em Breve",
+        mc_genre: "Manager de Futebol & Estratégia", mc_desc: "Gerencie seu clube, monte táticas vencedoras, domine transferências e levante a taça! Modos Médio e Difícil.",
+        tag_tactics: "Táticas & Liga", tag_offers: "Ofertas de Clubes",
+        azh_genre: "MMORPG de Ação 3D", azh_desc: "6 classes únicas, 30 habilidades especiais, armas encantadas e batalhas PvP épicas em reinos mitológicos vibrantes.",
+        tag_classes: "6 Classes • 30 Skills",
+        zom_title: "Sobrevivência Zumbi", zom_genre: "Sobrevivência Pós-Apocalíptica", zom_desc: "Sobreviva em cidades abandonadas! Colete recursos, melhore armas e defenda sua base das hordas de zumbis à noite.",
+        tag_surv: "Sobrevivência", tag_zomb: "Ação Zumbi", tag_base: "Defesa de Base",
+        btn_download: "Baixar", btn_details: "Detalhes", btn_notify: "Pré-Registro", btn_close: "Fechar",
+        road_tag: "🗺️ CRONOGRAMA", road_title: "Nosso Roteiro", road_subtitle: "Projetos ativos do estúdio e próximos grandes marcos.",
+        rp1: "FASE 01 • CONCLUÍDA", rl1: "Disponível", r1_desc: "Lançamento no Google Play, modos de dificuldade, propostas de clubes e atualizações.",
+        rp2: "FASE 02 • ATIVA", rl2: "Em Desenvolvimento", r2_desc: "30 animações de habilidades, efeitos de armas, praça da vila e cenário mitológico.",
+        rp3: "FASE 03 • EM BREVE", rt3: "Beta Fechado Azheryn", rl3: "Preparação", r3_desc: "Testes multiplayer para pré-registrados, equilíbrio PvP e otimização.",
+        rp4: "FASE 04 • PLANEJADA", rl4: "Conceito & Protótipo", r4_desc: "Design de mapas, mecânicas de sobrevivência, criação de armas e protótipo.",
+        about_tag: "🏆 SOBRE O ESTÚDIO", about_title: "Sonhe, Crie, Jogue", about_desc: "O Kurdomex Studio nasceu para ir além dos jogos comuns, trazendo competição real, progressão profunda e visuais fluidos.",
+        p1_t: "Alto Ritmo", p1_d: "Jogabilidade focada em ação e estratégia sem esperas chatas.",
+        p2_t: "Mundos Originais", p2_d: "Cores vibrantes, efeitos suaves e direção de arte marcante.",
+        p3_t: "Otimizado Mobile", p3_d: "FPS estável e ótimo desempenho em aparelhos Android.",
+        p4_t: "Seguro & Transparente", p4_d: "Total conformidade com o Google Play e respeito à privacidade.",
+        faq_tag: "❓ DÚVIDAS COMUNS", faq_title: "Perguntas Frequentes",
+        faq1_q: "Os jogos do Kurdomex Studio são gratuitos?", faq1_a: "Sim! Mastermind Champions, Azheryn Online e Sobrevivência Zumbi serão gratuitos no Google Play.",
+        faq2_q: "Quando Azheryn Online será lançado?", faq2_a: "Azheryn Online está em desenvolvimento ativo. Clique em \"Pré-Registro\" para entrar no beta fechado.",
+        faq3_q: "Como posso reportar um bug ou enviar sugestões?", faq3_a: "Use o formulário abaixo ou envie um e-mail para babahakan971@gmail.com.",
+        faq4_q: "Onde posso ler a Política de Privacidade?", faq4_a: "Você pode consultar nossa política atualizada", faq4_link: "bem aqui",
+        contact_tag: "📩 CONTATO & SUPORTE", contact_title: "Fale Conosco", contact_subtitle: "Entre em contato para suporte, acesso beta, parcerias ou sugestões.",
+        direct_mail_t: "E-mail Oficial", direct_mail_d: "Nosso canal oficial para suporte aos jogadores e parcerias:",
+        btn_copy: "Copiar", btn_sendmail: "Abrir E-mail", form_title: "Enviar Mensagem Rápida",
+        f_name: "Seu Nome", f_player: "Nome / Nick", f_email: "Seu E-mail", f_topic: "Assunto", f_msg: "Mensagem", f_submit: "Enviar por E-mail",
+        ph_name: "Ex: Gabriel", ph_msg: "Escreva sua mensagem aqui...",
+        opt_mc: "Mastermind Champions — Suporte / Sugestão", opt_azh: "Azheryn Online — Beta Fechado / Pré-Registro", opt_zom: "Sobrevivência Zumbi — Info / Pré-Registro", opt_gen: "Parcerias & Geral",
+        footer_rights: "© 2026 Kurdomex Studio. Todos os direitos reservados.",
+        notify_desc: "Envie um pré-registro rápido para ser avisado assim que o beta abrir.", notify_submit: "Enviar Pré-Registro",
+        toast_lang: "Idioma alterado para Português", toast_copy: "E-mail copiado: "
+      },
+      ru: {
+        flag: "🇷🇺", code: "RU", name: "Русский",
+        nav_games: "Игры", nav_roadmap: "План", nav_about: "Студия", nav_faq: "FAQ", nav_contact: "Контакты", nav_privacy: "Приватность", nav_play: "▶ Google Play",
+        hero_badge: "Инди-студия мобильных игр", hero_title_1: "Мобильные миры", hero_title_2: "нового поколения",
+        hero_desc: "В Kurdomex Studio мы создаём динамичные Android-игры: от футбольного менеджмента до эпичных 3D MMORPG и выживания.",
+        hero_explore: "🎮 Смотреть игры", hero_download: "🏆 Скачать Mastermind Champions", hero_contact: "Связаться",
+        stat_projects: "Активных проекта", stat_platform: "Фокус на Google Play", stat_year: "Новая MMORPG и Выживание",
+        hero_card_desc: "Play • Dream • Create — Мобильные игры, созданные со страстью.",
+        pill_mgr: "⚽ Менеджер", pill_surv: "🧟 Выживание",
+        games_tag: "⚔️ ВИТРИНА ИГР", games_title: "Наши Игры", games_subtitle: "Скачайте нашу игру в Google Play или оформите предрегистрацию на новые проекты.",
+        filter_all: "Все (3)", filter_live: "Вышли (1)", filter_upcoming: "Скоро (2)",
+        badge_live: "В Google Play", badge_dev: "В разработке", badge_soon: "Скоро",
+        mc_genre: "Футбольный менеджер", mc_desc: "Управляйте клубом, стройте тактику, проводите трансферы и выиграйте кубок! Средний и Сложный режимы.",
+        tag_tactics: "Тактика и Лига", tag_offers: "Предложения клубов",
+        azh_genre: "3D Экшен MMORPG", azh_desc: "6 уникальных классов, 30 навыков, сияние оружия и эпичные PvP-сражения в ярких мифологических землях.",
+        tag_classes: "6 Классов • 30 Скиллов",
+        zom_title: "Выживание: Зомби", zom_genre: "Постапокалиптическое выживание", zom_desc: "Выживите в заброшенных городах! Собирайте ресурсы, улучшайте оружие и защищайте базу от орд зомби ночью.",
+        tag_surv: "Выживание", tag_zomb: "Зомби-экшен", tag_base: "Защита базы",
+        btn_download: "Скачать", btn_details: "Подробнее", btn_notify: "Предрегистрация", btn_close: "Закрыть",
+        road_tag: "🗺️ ПЛАН РАЗРАБОТКИ", road_title: "Дорожная карта", road_subtitle: "Активные проекты студии и ближайшие обновления.",
+        rp1: "ЭТАП 01 • ГОТОВО", rl1: "Вышла", r1_desc: "Релиз в Google Play, режимы сложности, предложения клубов и обновления баланса.",
+        rp2: "ЭТАП 02 • АКТИВНО", rl2: "В разработке", r2_desc: "30 анимаций навыков, эффекты оружия, площадь деревни и мифологический фон.",
+        rp3: "ЭТАП 03 • СКОРО", rt3: "Закрытая бета Azheryn", rl3: "Подготовка", r3_desc: "Мультиплеер-тест для предзаписанных игроков, баланс PvP и оптимизация.",
+        rp4: "ЭТАП 04 • В ПЛАНАХ", rl4: "Концепт и Прототип", r4_desc: "Дизайн карт, механики выживания, крафт оружия и первый прототип.",
+        about_tag: "🏆 О СТУДИИ", about_title: "Мечтай, Создавай, Играй", about_desc: "Kurdomex Studio создана для настоящего азарта, глубокой прогрессии и плавной графики с учётом отзывов игроков.",
+        p1_t: "Высокий темп", p1_d: "Геймплей, полный экшена и стратегии без скучных пауз.",
+        p2_t: "Свои миры", p2_d: "Яркие цвета, эффекты и запоминающийся визуальный стиль.",
+        p3_t: "Оптимизация", p3_d: "Стабильный FPS и плавная работа на Android-устройствах.",
+        p4_t: "Безопасность", p4_d: "Полное соответствие правилам Google Play и защита данных.",
+        faq_tag: "❓ ЧАСТЫЕ ВОПРОСЫ", faq_title: "Вопросы и ответы",
+        faq1_q: "Игры Kurdomex Studio бесплатные?", faq1_a: "Да! Mastermind Champions, а также Azheryn Online и Выживание: Зомби будут бесплатными в Google Play.",
+        faq2_q: "Когда выйдет Azheryn Online?", faq2_a: "Azheryn Online сейчас в активной разработке. Нажмите «Предрегистрация», чтобы попасть в закрытую бету.",
+        faq3_q: "Как сообщить об ошибке или идее?", faq3_a: "Используйте форму ниже или напишите на babahakan971@gmail.com.",
+        faq4_q: "Где прочитать Политику конфиденциальности?", faq4_a: "Актуальную политику вы всегда можете открыть", faq4_link: "здесь",
+        contact_tag: "📩 КОНТАКТЫ И ПОДДЕРЖКА", contact_title: "Свяжитесь с нами", contact_subtitle: "Пишите по вопросам поддержки, бета-теста, сотрудничества или идей.",
+        direct_mail_t: "Официальная почта", direct_mail_d: "Наш официальный канал для поддержки игроков и сотрудничества:",
+        btn_copy: "Копировать", btn_sendmail: "Открыть почту", form_title: "Быстрое сообщение",
+        f_name: "Ваше имя", f_player: "Имя / Никнейм", f_email: "Ваш E-mail", f_topic: "Тема", f_msg: "Сообщение", f_submit: "Отправить по E-mail",
+        ph_name: "Напр.: Алексей", ph_msg: "Напишите ваше сообщение...",
+        opt_mc: "Mastermind Champions — Поддержка / Идея", opt_azh: "Azheryn Online — Закрытая бета", opt_zom: "Выживание: Зомби — Инфо / Предрегистрация", opt_gen: "Сотрудничество и Общее",
+        footer_rights: "© 2026 Kurdomex Studio. Все права защищены.",
+        notify_desc: "Оставьте заявку на предрегистрацию, чтобы узнать о запуске беты первым.", notify_submit: "Отправить заявку",
+        toast_lang: "Язык изменён на Русский", toast_copy: "Почта скопирована: "
+      }
+    };
+
+    let currentLang = localStorage.getItem('kurdomex_lang') || 'tr';
+    if (!i18n[currentLang]) currentLang = 'tr';
+
+    function applyLanguage(lang, showNotification = false) {
+      currentLang = lang;
+      localStorage.setItem('kurdomex_lang', lang);
+      document.documentElement.lang = lang;
+
+      const dict = i18n[lang];
+      document.getElementById('currentFlag').textContent = dict.flag;
+      document.getElementById('currentLangCode').textContent = dict.code;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+      });
+
+      if (showNotification) showToast(dict.toast_lang);
+    }
+
+    // Dropdown toggle logic
+    const langDropdown = document.getElementById('langDropdown');
+    const langTrigger = document.getElementById('langTrigger');
+
+    langTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle('open');
+      langTrigger.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        applyLanguage(opt.dataset.lang, true);
+        langDropdown.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langDropdown.contains(e.target)) {
+        langDropdown.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    applyLanguage(currentLang, false);
+
     // Copy Email
     function copyEmail() {
       const email = 'babahakan971@gmail.com';
+      const prefix = i18n[currentLang].toast_copy || 'Copied: ';
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(email).then(() => showToast('E-posta kopyalandı: ' + email));
+        navigator.clipboard.writeText(email).then(() => showToast(prefix + email));
       } else {
         showToast(email);
       }
     }
 
-    // Contact Form -> opens mailto prefilled
+    // Contact Form
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('senderName').value.trim();
       const topic = document.getElementById('senderTopic').value;
       const msg = document.getElementById('senderMsg').value.trim();
       const subject = encodeURIComponent(`[Kurdomex Studio] ${topic} - ${name}`);
-      const body = encodeURIComponent(`Gönderen: ${name}\nKonu: ${topic}\n\nMesaj:\n${msg}`);
+      const body = encodeURIComponent(`From: ${name}\nTopic: ${topic}\n\n${msg}`);
       window.location.href = `mailto:babahakan971@gmail.com?subject=${subject}&body=${body}`;
-      showToast('E-posta uygulamanız açılıyor...');
       this.reset();
     });
 
-    // Game Details Modal Data
-    const gamesData = {
-      mc: {
-        icon: 'mc-icon.png',
-        badgeText: "● Google Play'de Yayında",
-        badgeClass: 'status-live',
-        title: 'Mastermind Champions',
-        genre: 'Futbol Menajerlik & Strateji • Android',
-        desc: 'Takımının başına geç, kadronu kur, maç içi taktiklerini belirle ve zorlu liglerde zirveye oyna. Her sezonun sonunda performansına göre yeni kulüplerden teklifler al!',
-        features: [
-          '⚽ Gerçekçi maç simülasyonu ve canlı taktik yönetimi',
-          '🏆 Orta ve Zor zorluk seçenekleriyle yüksek rekabet',
-          '📋 Sezon sonu kulüp transfer teklifleri ve kariyer ilerlemesi',
-          '🌍 Çoklu dil desteği ve akıcı mobil arayüz'
-        ],
-        btnText: "Google Play'de İndir",
-        btnHref: 'https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions',
-        isNotify: false
-      },
-      azheryn: {
-        icon: 'azheryn.png',
-        badgeText: '✦ Geliştiriliyor',
-        badgeClass: 'status-dev',
-        title: 'Azheryn Online',
-        genre: '3D Aksiyon MMORPG • Android',
-        desc: 'Klasik aksiyon MMORPG ruhunu modern mobil grafiklerle birleştiren Azheryn Online dünyasına adım atın. Kendi sınıfınızı seçin, yetenek kombolarında ustalaşın ve arenaya hükmedin.',
-        features: [
-          '⚔️ 6 benzersiz oynanabilir sınıf ve 30 özel yetenek',
-          '✨ Efsanevi silah geliştirme ve parlama efektleri',
-          '🏰 Aydınlık gündüz atmosferli epik köy meydanı ve mitolojik yapılar',
-          '🔥 Hızlı tempolu PvP düelloları ve zorlu dünya bossları'
-        ],
-        btnText: 'Kapalı Beta İçin Ön Kayıt Ol',
-        btnHref: '#',
-        isNotify: true
-      },
-      zombie: {
-        icon: 'zombie.png',
-        badgeText: '⏳ Yakında',
-        badgeClass: 'status-soon',
-        title: 'Zombi Hayatta Kalma',
-        genre: 'Kıyamet Sonrası Hayatta Kalma • Android',
-        desc: 'Medeniyetin çöktüğü bu dünyada her karar hayatta kalma şansını belirler. Harabe şehirleri keşfet, kaynak topla ve gece bastırdığında zombi dalgalarına karşı diren.',
-        features: [
-          '🧟 Gerilim dolu kıyamet sonrası şehir atmosferi',
-          '🔦 Kaynak toplama, ekipman üretimi ve silah geliştirme',
-          '🛡️ Üs kurma ve gece zombi dalgalarına karşı savunma',
-          '📱 Mobil cihazlar için optimize edilmiş yüksek kaliteli 3D görseller'
-        ],
-        btnText: 'Çıkışta Haberdar Ol',
-        btnHref: '#',
-        isNotify: true
-      }
-    };
-
+    // Game Details Modal
     function openGameModal(key) {
-      const g = gamesData[key];
+      const d = i18n[currentLang];
+      const configs = {
+        mc: {
+          icon: 'mc-icon.png',
+          badgeText: '● ' + d.badge_live,
+          badgeClass: 'status-live',
+          title: 'Mastermind Champions',
+          genre: d.mc_genre + ' • Android',
+          desc: d.mc_desc,
+          features: ['⚽ ' + d.tag_tactics, '🏆 Medium & Hard', '📋 ' + d.tag_offers, '🌍 Multi-Language (i18n)'],
+          btnText: d.btn_download + ' (Google Play)',
+          btnHref: 'https://play.google.com/store/apps/details?id=com.kurdomex.mastermindchampions',
+          isNotify: false
+        },
+        azheryn: {
+          icon: 'azheryn.png',
+          badgeText: '✦ ' + d.badge_dev,
+          badgeClass: 'status-dev',
+          title: 'Azheryn Online',
+          genre: d.azh_genre + ' • Android',
+          desc: d.azh_desc,
+          features: ['⚔️ ' + d.tag_classes, '✨ Enchanted Weapon VFX', '🏰 Mythological 3D World', '🔥 PvP & World Bosses'],
+          btnText: d.btn_notify,
+          btnHref: '#',
+          isNotify: true
+        },
+        zombie: {
+          icon: 'zombie.png',
+          badgeText: '⏳ ' + d.badge_soon,
+          badgeClass: 'status-soon',
+          title: d.zom_title,
+          genre: d.zom_genre + ' • Android',
+          desc: d.zom_desc,
+          features: ['🧟 ' + d.tag_zomb, '🔦 ' + d.tag_surv, '🛡️ ' + d.tag_base, '📱 Android 3D'],
+          btnText: d.btn_notify,
+          btnHref: '#',
+          isNotify: true
+        }
+      };
+
+      const g = configs[key];
       document.getElementById('mIcon').src = g.icon;
       const badge = document.getElementById('mBadge');
       badge.textContent = g.badgeText;
@@ -1652,8 +2430,7 @@
       document.getElementById('mTitle').textContent = g.title;
       document.getElementById('mGenre').textContent = g.genre;
       document.getElementById('mDesc').textContent = g.desc;
-      const ul = document.getElementById('mFeatures');
-      ul.innerHTML = g.features.map(f => `<li>${f}</li>`).join('');
+      document.getElementById('mFeatures').innerHTML = g.features.map(f => `<li>${f}</li>`).join('');
       const primaryBtn = document.getElementById('mPrimaryBtn');
       primaryBtn.textContent = g.btnText;
       if (g.isNotify) {
@@ -1672,7 +2449,7 @@
     }
 
     function openNotifyModal(gameName) {
-      document.getElementById('notifyTitle').textContent = `${gameName} — Ön Kayıt`;
+      document.getElementById('notifyTitle').textContent = `${gameName} — ${i18n[currentLang].btn_notify}`;
       document.getElementById('notifyGameInput').value = gameName;
       document.getElementById('notifyModal').classList.add('open');
     }
@@ -1692,10 +2469,9 @@
       const game = document.getElementById('notifyGameInput').value;
       const name = document.getElementById('notifyUserName').value.trim();
       const email = document.getElementById('notifyUserEmail').value.trim();
-      const subject = encodeURIComponent(`[Ön Kayıt] ${game} - ${name}`);
-      const body = encodeURIComponent(`Oyun: ${game}\nOyuncu Adı: ${name}\nE-posta: ${email}\n\nMerhaba Kurdomex Studio, ${game} beta/çıkış sürecinden haberdar olmak istiyorum.`);
+      const subject = encodeURIComponent(`[Pre-Register] ${game} - ${name}`);
+      const body = encodeURIComponent(`Game: ${game}\nPlayer: ${name}\nEmail: ${email}`);
       closeModal('notifyModal');
-      showToast(`${game} ön kayıt talebi hazırlandı!`);
       window.location.href = `mailto:babahakan971@gmail.com?subject=${subject}&body=${body}`;
       this.reset();
     });
@@ -1707,110 +2483,6 @@
       else scrollBtn.classList.remove('visible');
     });
     scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // Language Switcher (TR / EN)
-    const translations = {
-      en: {
-        nav_games: "Games",
-        nav_roadmap: "Roadmap",
-        nav_about: "Studio",
-        nav_faq: "FAQ",
-        nav_contact: "Contact",
-        nav_privacy: "Privacy Policy",
-        nav_play: "Google Play",
-        hero_badge: "Indie Mobile Game Studio",
-        hero_title_1: "Next-Gen Mobile",
-        hero_title_2: "Gaming Worlds",
-        hero_desc: "At Kurdomex Studio, we craft unforgettable high-tempo Android games—from deep football management to epic 3D MMORPG realms and intense survival adventures.",
-        hero_explore: "Explore Games",
-        hero_download: "Download Mastermind Champions",
-        hero_contact: "Contact Us",
-        stat_projects: "Active Game Projects",
-        stat_platform: "Google Play Focused",
-        stat_year: "Upcoming MMORPG & Survival",
-        hero_card_desc: "Play • Dream • Create — Mobile experiences crafted with passion.",
-        games_tag: "GAME SHOWCASE",
-        games_title: "Our Games",
-        games_subtitle: "Download our live title on Google Play or pre-register for our upcoming worlds.",
-        filter_all: "All (3)",
-        filter_live: "Live (1)",
-        filter_upcoming: "Upcoming (2)",
-        badge_live: "Live on Google Play",
-        badge_dev: "In Development",
-        badge_soon: "Coming Soon",
-        mc_genre: "Football Manager & Strategy",
-        mc_desc: "Manage your club, build winning tactics, dominate transfers and lift the trophy! True football management challenge with Medium and Hard modes.",
-        azh_genre: "3D Action MMORPG",
-        azh_desc: "6 unique classes, 30 custom skills, glowing enchanted weapons and intense PvP battles! Forge your legend in bright mythological realms.",
-        zom_title: "Zombie Survival",
-        zom_genre: "Post-Apocalyptic Survival",
-        zom_desc: "Survive abandoned cities after the outbreak! Scavenge resources, upgrade your gear and defend your shelter against waves of zombies at night.",
-        btn_download: "Download",
-        btn_details: "Details",
-        btn_notify: "Pre-Register",
-        btn_close: "Close",
-        road_tag: "DEVELOPMENT TIMELINE",
-        road_title: "Our Roadmap",
-        road_subtitle: "Active studio projects and upcoming major milestones.",
-        r1_desc: "Google Play launch, difficulty modes, end-of-season club offers and balance updates.",
-        r2_desc: "30 custom skill animations across 6 classes, weapon aura VFX, village plaza and mythological backdrop.",
-        r3_desc: "Closed multiplayer beta for pre-registered players, PvP tuning and server optimization.",
-        r4_desc: "Map design, survival mechanics, weapon crafting and first playable prototype reveal.",
-        about_tag: "ABOUT OUR STUDIO",
-        about_title: "Dream It, Build It, Play It",
-        about_desc: "Kurdomex Studio was built to go beyond ordinary mobile games, delivering true competition, deep progression and crisp visuals driven by player feedback.",
-        p1_t: "High Tempo",
-        p1_d: "Action and strategy-focused gameplay with zero boring filler.",
-        p2_t: "Original Worlds",
-        p2_d: "Vibrant color palettes, smooth effects and memorable art direction.",
-        p3_t: "Mobile Optimized",
-        p3_d: "Smooth FPS and responsive performance across Android devices.",
-        p4_t: "Safe & Transparent",
-        p4_d: "Fully compliant with Google Play policies and committed to user privacy.",
-        faq_tag: "COMMON QUESTIONS",
-        faq_title: "Frequently Asked Questions",
-        faq1_q: "Are Kurdomex Studio games free to play?",
-        faq1_a: "Yes! Mastermind Champions and our upcoming titles Azheryn Online and Zombie Survival will be free to download on Google Play.",
-        faq2_q: "When will Azheryn Online release?",
-        faq2_a: "Azheryn Online is currently in active development. Click 'Pre-Register' above to join the first wave of closed beta testers.",
-        faq3_q: "How can I report a bug or share feedback?",
-        faq3_a: "Use the contact form below or email babahakan971@gmail.com directly. Every message is carefully reviewed.",
-        faq4_q: "Where can I read your Privacy Policy?",
-        faq4_a: "You can always view our up-to-date Privacy Policy",
-        contact_tag: "CONTACT & SUPPORT",
-        contact_title: "Get in Touch",
-        contact_subtitle: "Reach out for support, beta access, partnerships or game feedback.",
-        direct_mail_t: "Official Email",
-        direct_mail_d: "Our official channel for player support, Google Play inquiries and collaborations:",
-        btn_copy: "Copy",
-        btn_sendmail: "Open Email App",
-        form_title: "Send a Quick Message",
-        f_name: "Your Name",
-        f_topic: "Topic",
-        f_msg: "Message",
-        f_submit: "Send via Email",
-        notify_desc: "Submit a quick pre-registration request to be notified as soon as beta or early access opens.",
-        notify_submit: "Send Pre-Registration"
-      }
-    };
-
-    const trDefaults = {};
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      trDefaults[el.dataset.i18n] = el.textContent;
-    });
-
-    let currentLang = 'tr';
-    const langBtn = document.getElementById('langToggle');
-    langBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'tr' ? 'en' : 'tr';
-      langBtn.textContent = currentLang === 'tr' ? 'EN' : 'TR';
-      const dict = currentLang === 'en' ? translations.en : trDefaults;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-      });
-      showToast(currentLang === 'en' ? 'Language switched to English' : 'Dil Türkçe olarak değiştirildi');
-    });
   </script>
 </body>
 </html>
