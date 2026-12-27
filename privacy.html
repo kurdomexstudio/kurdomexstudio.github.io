@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Kurdomex Studio</title>
+  <meta name="description" content="Kurdomex Studio ve Mastermind Champions resmi Gizlilik Politikası." />
+  <meta name="theme-color" content="#070a13" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a13;
+      --panel: rgba(16, 24, 46, 0.9);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #9aa8cc;
+      --primary: #ff3b4e;
+      --primary-dark: #a81726;
+      --gold: #ffbe3b;
+      --cut-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 59, 78, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(255, 190, 59, 0.07), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+    h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 0.03em; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(920px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 10, 19, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 190, 59, 0.2);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .brand span { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1rem; }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border: none; cursor: pointer;
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 0.86rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      clip-path: var(--cut-sm); border-radius: 8px;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); text-decoration: none; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08); color: #fff;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 190, 59, 0.4);
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #ff5868, #e6293c); color: #fff;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    main { padding: 48px 0 80px; }
+    .policy-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(20, 31, 59, 0.92), rgba(10, 15, 30, 0.96));
+      border: 1px solid rgba(255, 190, 59, 0.28);
+      border-radius: 20px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .policy-card::before, .policy-card::after {
+      content: ""; position: absolute; width: 20px; height: 20px; pointer-events: none;
+    }
+    .policy-card::before {
+      top: 10px; left: 10px; border-top: 2.5px solid var(--gold); border-left: 2.5px solid var(--gold);
+    }
+    .policy-card::after {
+      bottom: 10px; right: 10px; border-bottom: 2.5px solid var(--primary); border-right: 2.5px solid var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); background: rgba(255, 190, 59, 0.12);
+      border: 1px solid rgba(255, 190, 59, 0.35);
+      padding: 4px 12px; clip-path: var(--cut-sm); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+    h2 {
+      font-size: 1.12rem; color: var(--gold);
+      margin: 28px 0 10px; padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    p { color: #d6def5; margin-bottom: 12px; font-size: 0.96rem; }
+    ul { margin: 8px 0 16px 20px; color: #d6def5; font-size: 0.95rem; }
+    li { margin-bottom: 8px; }
+    .contact-box {
+      margin-top: 24px; padding: 18px 20px;
+      background: rgba(5, 8, 18, 0.65);
+      border: 1px solid rgba(255, 190, 59, 0.3);
+      border-radius: 14px;
+    }
+    footer {
+      text-align: center; padding: 26px 0; color: var(--muted);
+      font-size: 0.85rem; border-top: 1px solid var(--border);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Kurdomex Studio" />
+        <span>KURDOMEX STUDIO</span>
+      </a>
+      <div class="nav-right">
+        <button class="btn btn-ghost" id="langBtn" onclick="toggleLang()">🇬🇧 English</button>
+        <a href="index.html" class="btn btn-primary" id="homeBtn">← Ana Sayfa</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="policy-card">
+      <!-- TURKISH VERSION -->
+      <div id="lang-tr" class="lang-section active">
+        <span class="badge">Resmi Gizlilik Politikası</span>
+        <h1>Gizlilik Politikası</h1>
+        <p class="meta"><strong>Geliştirici:</strong> Kurdomex Studio &nbsp;|&nbsp; <strong>Uygulamalar:</strong> Mastermind Champions ve tüm Kurdomex Studio oyunları &nbsp;|&nbsp; <strong>Son Güncelleme:</strong> 27 Aralık 2026</p>
+
+        <p><strong>Kurdomex Studio</strong> olarak kullanıcılarımızın gizliliğine önem veriyoruz. Bu Gizlilik Politikası, <strong>Mastermind Champions</strong> ve Google Play üzerinden yayınladığımız diğer mobil oyunları kullandığınızda hangi verilerin toplandığını, nasıl kullanıldığını ve haklarınızı açıklar.</p>
+
+        <h2>1. Toplanan Bilgiler</h2>
+        <p>Oyunlarımızı doğrudan ad, soyad veya telefon numarası gibi kişisel bilgilerinizi istemeden oynayabilirsiniz. Ancak uygulamanın çalışması, hata tespiti, bulut kaydı ve reklam gösterimi için aşağıdaki veriler üçüncü taraf hizmetler aracılığıyla otomatik olarak işlenebilir:</p>
+        <ul>
+          <li><strong>Cihaz ve Teknik Bilgiler:</strong> Cihaz modeli, işletim sistemi sürümü, dil ayarı, IP adresi ve çökme/hata günlükleri (Crash Logs).</li>
+          <li><strong>Reklam Kimliği (Advertising ID):</strong> Size uygun reklamlar göstermek ve reklam performansını ölçmek amacıyla kullanılır.</li>
+          <li><strong>Hesap Bilgileri (İsteğe Bağlı):</strong> Google ile Oturum Açma (Google Sign-In / Play Oyunlar) özelliğini kullanırsanız, oyun ilerlemenizi kaydetmek için Google hesap kimliğiniz ve temel profil adınız işlenir.</li>
+        </ul>
+
+        <h2>2. Üçüncü Taraf Hizmetler</h2>
+        <p>Oyunlarımızda aşağıdaki güvenilir Google hizmetleri kullanılmaktadır. Bu hizmetlerin kendi gizlilik politikaları geçerlidir:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Hizmetleri (Google Play Services)</a></li>
+          <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob (Reklamcılık)</a></li>
+          <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Crashlytics &amp; Analytics (Hata ve Performans Analizi)</a></li>
+        </ul>
+
+        <h2>3. Verilerin Kullanım Amacı</h2>
+        <ul>
+          <li>Oyun içi performansı iyileştirmek, hataları ve çökmeleri tespit edip gidermek.</li>
+          <li>Oyun ilerlemenizi ve ayarlarınızı güvenli şekilde saklamak.</li>
+          <li>Oyunlarımızı ücretsiz sunabilmek için Google AdMob üzerinden reklam göstermek.</li>
+        </ul>
+
+        <h2>4. Çocukların Gizliliği</h2>
+        <p>Hizmetlerimiz 13 yaşın altındaki çocuklara yönelik değildir ve 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız. Bir çocuğun bize kişisel bilgi sağladığını fark ederseniz lütfen bizimle iletişime geçin; ilgili verileri derhal sileceğiz.</p>
+
+        <h2>5. Veri Güvenliği ve Silme Talebi</h2>
+        <p>Verileriniz endüstri standardı şifreleme yöntemleriyle korunur. Hesabınızla veya oyun içi verilerinizle ilgili silme ya da bilgi talepleriniz için aşağıda yer alan iletişim adresimizden bize ulaşabilirsiniz.</p>
+
+        <h2>6. Değişiklikler</h2>
+        <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncellemeler bu sayfada yayınlandığı anda yürürlüğe girer.</p>
+
+        <div class="contact-box">
+          <strong>İletişim:</strong> Gizlilik politikamız hakkında sorularınız veya veri silme talepleriniz için bize yazabilirsiniz:<br />
+          📧 <a href="mailto:babahakan971@gmail.com">babahakan971@gmail.com</a><br />
+          🌐 <a href="https://kurdomexstudio.github.io">https://kurdomexstudio.github.io</a>
+        </div>
+      </div>
+
+      <!-- ENGLISH VERSION -->
+      <div id="lang-en" class="lang-section">
+        <span class="badge">Official Privacy Policy</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta"><strong>Developer:</strong> Kurdomex Studio &nbsp;|&nbsp; <strong>Apps:</strong> Mastermind Champions and all Kurdomex Studio games &nbsp;|&nbsp; <strong>Last Updated:</strong> December 27, 2026</p>
+
+        <p><strong>Kurdomex Studio</strong> respects your privacy. This Privacy Policy explains how information is collected, used, and protected when you play <strong>Mastermind Champions</strong> or any other mobile games published by Kurdomex Studio on Google Play.</p>
+
+        <h2>1. Information We Collect</h2>
+        <p>You can play our games without providing personal details such as your real name or phone number. However, to ensure app stability, cloud saves, and ad delivery, certain data may be processed automatically via third-party services:</p>
+        <ul>
+          <li><strong>Device &amp; Diagnostic Data:</strong> Device model, OS version, language settings, IP address, and crash/error logs.</li>
+          <li><strong>Advertising ID:</strong> Used to deliver relevant ads and measure ad performance.</li>
+          <li><strong>Account Data (Optional):</strong> If you choose to sign in with Google (Google Sign-In / Play Games), your basic account identifier is used to save and sync your game progress.</li>
+        </ul>
+
+        <h2>2. Third-Party Services</h2>
+        <p>Our games integrate the following trusted third-party services, each governed by its own privacy policy:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services</a></li>
+          <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob</a></li>
+          <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Crashlytics &amp; Analytics</a></li>
+        </ul>
+
+        <h2>3. How We Use Information</h2>
+        <ul>
+          <li>To maintain and improve gameplay performance, fix bugs, and resolve crashes.</li>
+          <li>To securely save your game progress and preferences.</li>
+          <li>To display advertisements via Google AdMob so our games can remain free to play.</li>
+        </ul>
+
+        <h2>4. Children's Privacy</h2>
+        <p>Our games are not directed to children under the age of 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal data, please contact us and we will promptly delete it.</p>
+
+        <h2>5. Data Security &amp; Deletion Requests</h2>
+        <p>We use standard security measures to protect data in transit and at rest. If you would like to request deletion of any data associated with your account, please contact us via email below.</p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
+
+        <div class="contact-box">
+          <strong>Contact Us:</strong> If you have any questions or data deletion requests, please reach out:<br />
+          📧 <a href="mailto:babahakan971@gmail.com">babahakan971@gmail.com</a><br />
+          🌐 <a href="https://kurdomexstudio.github.io">https://kurdomexstudio.github.io</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 Kurdomex Studio. Tüm hakları saklıdır / All rights reserved.
+  </footer>
+
+  <script>
+    let current = 'tr';
+    function toggleLang() {
+      current = current === 'tr' ? 'en' : 'tr';
+      document.getElementById('lang-tr').classList.toggle('active', current === 'tr');
+      document.getElementById('lang-en').classList.toggle('active', current === 'en');
+      document.getElementById('langBtn').textContent = current === 'tr' ? '🇬🇧 English' : '🇹🇷 Türkçe';
+      document.getElementById('homeBtn').textContent = current === 'tr' ? '← Ana Sayfa' : '← Home';
+      document.documentElement.lang = current;
+    }
+  </script>
+</body>
+</html>
